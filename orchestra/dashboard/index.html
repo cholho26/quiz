@@ -80,12 +80,27 @@ main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .chart .lbl b { font-variant-numeric: tabular-nums; }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
 .note-small { font-size: 12px; color: var(--muted); padding: 0 16px 14px; }
+.roles { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 860px) { .slots { grid-template-columns: 1fr; } }
+.slot { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 8px; padding: 10px 12px; }
+.slot .rl { font-size: 12px; color: var(--muted); }
+.slot select { width: 100%; margin-top: 6px; padding: 7px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 700; }
+.slot .av { font-size: 12px; margin-top: 6px; }
+.av.ok { color: var(--ok); } .av.bad { color: var(--err); }
+.ractions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--soft); color: var(--text); border-radius: 7px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.primary { background: var(--text); color: var(--panel); border-color: var(--text); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.msg { font-size: 13px; }
+.msg.warn { color: var(--warn); } .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--soft); color: var(--muted); margin-left: 6px; }
 </style>
 </head>
 <body>
 <header>
   <h1>에이전트 작업 현황</h1>
-  <span style="font-size:12px;color:var(--muted)">Claude 계획·판단 → Antigravity 실행 → Codex 검수</span>
+  <span style="font-size:12px;color:var(--muted)" id="subtitle"></span>
   <span class="live"><span class="dot" id="dot"></span><span id="liveTxt">연결 중…</span></span>
 </header>
 <div class="wrap">
@@ -93,14 +108,27 @@ main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     <h2>작업 목록</h2>
     <ul class="runs" id="runs"></ul>
   </aside>
-  <main id="main"><div class="panel empty">불러오는 중…</div></main>
+  <main>
+    <section class="panel">
+      <h2>역할 배정 <span style="font-weight:400">— 다음 작업부터 적용 · 진행 중인 작업은 시작할 때의 역할을 유지합니다</span></h2>
+      <div class="roles" id="roles"><div class="empty">불러오는 중…</div></div>
+    </section>
+    <div id="main" style="display:flex;flex-direction:column;gap:16px"><div class="panel empty">불러오는 중…</div></div>
+  </main>
 </div>
 <script>
 const AG = {
-  claude: { name: "Claude Code", role: "오퍼레이터 · 계획/판단", c: "var(--claude)" },
-  antigravity: { name: "Antigravity", role: "실행 · 코딩", c: "var(--agy)" },
-  codex: { name: "Codex", role: "검수 · 읽기 전용", c: "var(--codex)" },
+  claude: { name: "Claude Code", c: "var(--claude)" },
+  antigravity: { name: "Antigravity", c: "var(--agy)" },
+  codex: { name: "Codex", c: "var(--codex)" },
 };
+const ROLE = {
+  operator: { name: "오퍼레이터", desc: "계획 · 지시 · 판단" },
+  executor: { name: "실행", desc: "코딩 · 테스트" },
+  reviewer: { name: "검수", desc: "diff 검토 · 읽기 전용" },
+};
+const ROLE_ORDER = ["operator", "executor", "reviewer"];
+let roleState = null, roleDraft = null, roleMsg = { text: "", cls: "" };
 const STAGE = { plan: "계획", exec: "실행", review: "검수", judge: "판단" };
 const STATE = { running: "진행 중", waiting: "대기", done: "완료", failed: "실패", error: "오류", working: "작업 중", idle: "대기", nolog: "기록 없음" };
 let selected = null, last = null;
@@ -131,20 +159,24 @@ function renderRun(r) {
   const main = document.getElementById("main");
   if (!r) { main.innerHTML = `<div class="panel empty">작업을 시작하면 여기에 실시간으로 표시됩니다.<br>Claude에게 작업을 지시해 보세요.</div>`; return; }
   const maxTok = Math.max(1, ...Object.values(r.agents).map(a => a.total));
+  const roles = r.roles || { operator: "claude", executor: "antigravity", reviewer: "codex" };
+  const untracked = k => k === roles.operator && !r.operator_tokens_tracked;
 
-  const agents = Object.entries(AG).map(([k, m]) => {
-    const a = r.agents[k], t = a.tokens;
+  const agents = ROLE_ORDER.map(role => {
+    const k = roles[role], m = AG[k], a = r.agents[k], t = a.tokens;
     const working = a.state === "working";
     const act = working
       ? `<b>${STAGE[a.stage] || ""} 중</b>${a.activity ? " · " + esc(a.activity) : ""}`
       : a.state === "done" ? `마지막: ${esc(a.activity || "완료")}` : "대기 중";
+    const tok = untracked(k)
+      ? `<div class="note-small" style="padding:0">대화형 세션이라 토큰을 집계할 수 없습니다 (${m.name} 앱에서 확인)</div>`
+      : `<div class="tok"><div>신규 입력<b>${fmt(t.input)}</b></div><div>캐시 읽기<b>${fmt(t.cached)}</b></div><div>출력<b>${fmt(t.output)}</b></div></div>${bar(t, maxTok)}`;
     return `<div class="panel agent" style="--c:${m.c}">
       <div class="row">${working ? '<span class="pulse"></span>' : ""}<span class="name">${m.name}</span>
         <span class="badge s-${a.state}" style="margin-left:auto">${STATE[a.state]}</span></div>
-      <div class="role">${m.role}${k === "claude" && a.calls ? ` · 응답 ${a.calls}회` : ""}</div>
+      <div class="role">${ROLE[role].name} · ${ROLE[role].desc}${a.calls ? ` · 응답 ${a.calls}회` : ""}</div>
       <div class="act">${act}</div>
-      <div class="tok"><div>신규 입력<b>${fmt(t.input)}</b></div><div>캐시 읽기<b>${fmt(t.cached)}</b></div><div>출력<b>${fmt(t.output)}</b></div></div>
-      ${bar(t, maxTok)}
+      ${tok}
     </div>`;
   }).join("");
 
@@ -163,10 +195,11 @@ function renderRun(r) {
     return `<li style="--c:${m.c}"><time>${hm(x.ts)}</time><span class="ag">${m.name}</span><span>${esc(x.text)}</span></li>`;
   }).join("") : `<li class="empty" style="display:block">활동 기록이 없습니다</li>`;
 
-  const chart = Object.entries(AG).map(([k, m]) => {
-    const a = r.agents[k];
+  const chart = ROLE_ORDER.map(role => {
+    const k = roles[role], m = AG[k], a = r.agents[k];
     const pct = r.total_tokens ? Math.round(a.total / r.total_tokens * 100) : 0;
-    return `<div><div class="lbl"><span style="color:${m.c};font-weight:700">${m.name}</span><b>${fmt(a.total)} (${pct}%)</b></div>${bar(a.tokens, maxTok)}</div>`;
+    const val = untracked(k) ? "집계 불가" : `${fmt(a.total)} (${pct}%)`;
+    return `<div><div class="lbl"><span style="color:${m.c};font-weight:700">${m.name}<span class="chip">${ROLE[role].name}</span></span><b>${val}</b></div>${bar(a.tokens, maxTok)}</div>`;
   }).join("");
 
   main.innerHTML = `
@@ -182,9 +215,82 @@ function renderRun(r) {
       <div class="panel"><h2>실시간 활동</h2><ul class="feed">${feed}</ul></div>
       <div class="panel"><h2>에이전트별 토큰 사용</h2><div class="chart">${chart}</div>
         <div class="legend"><span><i style="background:var(--c-input)"></i>신규 입력</span><span><i style="background:var(--c-cached)"></i>캐시 읽기(저렴)</span><span><i style="background:var(--c-output)"></i>출력(사고 포함)</span></div>
-        <div class="note-small">Claude 토큰은 이 작업 시간대의 Claude Code 세션 기록에서 집계합니다(같은 시간에 한 다른 대화도 포함될 수 있음).</div>
+        <div class="note-small">${r.operator_tokens_tracked
+          ? "오퍼레이터(Claude Code) 토큰은 이 작업 시간대의 세션 기록에서 집계합니다(같은 시간에 한 다른 대화도 포함될 수 있음)."
+          : "실행·검수 토큰은 각 CLI가 보고한 값입니다. Claude Code 외의 오퍼레이터는 대화형 앱이라 토큰을 집계할 수 없습니다."}</div>
       </div>
     </div>`;
+}
+
+// ---------- role assignment ----------
+function renderRoles() {
+  const el = document.getElementById("roles");
+  if (!roleState) return;
+  const avail = roleState.agents || {};
+  const cur = roleState.roles, d = roleDraft;
+  document.getElementById("subtitle").textContent =
+    `${AG[cur.operator].name} 계획·판단 → ${AG[cur.executor].name} 실행 → ${AG[cur.reviewer].name} 검수`;
+  const slots = ROLE_ORDER.map(role => {
+    const k = d[role], av = avail[k] || {};
+    const needsCli = role !== "operator";
+    const ok = !needsCli || av.ok;
+    const opts = Object.keys(AG).map(a => `<option value="${a}" ${a === k ? "selected" : ""}>${AG[a].name}</option>`).join("");
+    return `<div class="slot" style="--c:${AG[k].c}">
+      <div class="rl"><b style="color:var(--text)">${ROLE[role].name}</b> · ${ROLE[role].desc}</div>
+      <select data-role="${role}" aria-label="${ROLE[role].name} 담당 에이전트">${opts}</select>
+      <div class="av ${ok ? "ok" : "bad"}">${needsCli ? (av.ok ? "✓ " : "✕ ") + esc(av.note || "확인 중") : "사용자가 이 에이전트 앱에서 직접 지시"}</div>
+    </div>`;
+  }).join("");
+  const changed = ROLE_ORDER.some(r => d[r] !== cur[r]);
+  const blocked = ["executor", "reviewer"].some(r => !(avail[d[r]] || {}).ok);
+  let hint = roleMsg.text ? `<span class="msg ${roleMsg.cls}">${esc(roleMsg.text)}</span>` : "";
+  if (!roleMsg.text && changed && d.operator !== cur.operator)
+    hint = `<span class="msg warn">오퍼레이터가 바뀝니다. 저장 후 ${AG[d.operator].name} 앱에서 이 폴더를 열고 작업을 지시하세요.</span>`;
+  if (!roleMsg.text && changed && blocked)
+    hint = `<span class="msg err">실행·검수 역할에는 헤드리스 실행이 가능한 에이전트만 배정할 수 있습니다.</span>`;
+  el.innerHTML = `<div class="slots">${slots}</div>
+    <div class="ractions">
+      <button class="btn primary" id="saveRoles" ${!changed || blocked ? "disabled" : ""}>역할 저장</button>
+      <button class="btn" id="resetRoles" ${!changed ? "disabled" : ""}>되돌리기</button>
+      <button class="btn" id="checkAgents">에이전트 상태 다시 확인</button>
+      ${hint}
+    </div>`;
+  el.querySelectorAll("select").forEach(s => s.onchange = () => {
+    const role = s.dataset.role, agent = s.value;
+    const other = ROLE_ORDER.find(r => r !== role && roleDraft[r] === agent);
+    if (other) roleDraft[other] = roleDraft[role];   // picking an agent from another role swaps the two
+    roleDraft[role] = agent;
+    roleMsg = { text: "", cls: "" };
+    renderRoles();
+  });
+  document.getElementById("saveRoles").onclick = saveRoles;
+  document.getElementById("resetRoles").onclick = () => { roleDraft = { ...roleState.roles }; roleMsg = { text: "", cls: "" }; renderRoles(); };
+  document.getElementById("checkAgents").onclick = () => { roleMsg = { text: "확인 중…", cls: "" }; renderRoles(); loadRoles(true); };
+}
+
+async function loadRoles(refresh) {
+  try {
+    const res = await fetch("/api/roles" + (refresh ? "?refresh=1" : ""), { cache: "no-store" });
+    roleState = await res.json();
+    if (!roleDraft || refresh === "saved") roleDraft = { ...roleState.roles };
+    if (refresh === true) roleMsg = { text: "상태를 다시 확인했습니다.", cls: "ok" };
+    renderRoles();
+  } catch (e) {
+    document.getElementById("roles").innerHTML = `<div class="empty">역할 정보를 불러오지 못했습니다</div>`;
+  }
+}
+
+async function saveRoles() {
+  try {
+    const res = await fetch("/api/roles", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(roleDraft) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "저장 실패");
+    roleMsg = { text: "저장했습니다. 다음 작업부터 이 역할로 진행됩니다.", cls: "ok" };
+    await loadRoles("saved");
+  } catch (e) {
+    roleMsg = { text: e.message, cls: "err" };
+    renderRoles();
+  }
 }
 
 async function tick() {
@@ -201,6 +307,7 @@ async function tick() {
     document.getElementById("liveTxt").textContent = "연결 끊김 — 서버를 확인하세요";
   }
 }
+loadRoles(false);
 tick();
 setInterval(tick, 2000);
 </script>

@@ -8,6 +8,7 @@ Serves http://127.0.0.1:8765 (localhost only). Standard library only.
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,8 +18,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent                      # project folder
 RUNS = ROOT / "orchestra" / "runs"
 CLAUDE_DIR = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
-PORT = int(os.environ.get("ORCHESTRA_PORT", "8765"))
-JUDGE_TAIL = timedelta(minutes=10)             # Claude's reporting time after a PASS
+PORT = int(os.environ.get("ORCHESTRA_PORT") or os.environ.get("PORT") or "8765")
+JUDGE_TAIL = timedelta(minutes=10)             # operator's reporting time after a PASS
+ROLES_FILE = ROOT / "orchestra" / "roles.json"
+AGENTS = ("claude", "antigravity", "codex")
+ROLE_KEYS = ("operator", "executor", "reviewer")
+DEFAULT_ROLES = {"operator": "claude", "executor": "antigravity", "reviewer": "codex"}
+ALLOWED_ORIGINS = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
 
 
 def parse_ts(s):
@@ -112,6 +118,8 @@ def run_meta(d):
             meta = {}
     meta.setdefault("id", d.name)
     meta.setdefault("title", d.name)
+    roles = meta.get("roles") or {}
+    meta["roles"] = {k: roles.get(k) or DEFAULT_ROLES[k] for k in ROLE_KEYS}
     if not meta.get("created"):
         meta["created"] = iso(datetime.fromtimestamp(d.stat().st_ctime, timezone.utc))
     return meta
@@ -132,6 +140,7 @@ def build_run(d, msgs, next_created=None):
     if not events:   # run made before progress logging existed
         z = {"tokens": empty_tokens(), "state": "idle", "activity": "", "activity_ts": None, "total": 0}
         return {"id": meta["id"], "title": meta["title"], "created": meta["created"], "state": "nolog",
+                "roles": meta["roles"], "operator_tokens_tracked": False,
                 "ended": None, "note": "진행 기록 없음", "elapsed_sec": 0, "stages": [], "activities": [],
                 "agents": {a: dict(z) for a in ("claude", "antigravity", "codex")}, "total_tokens": 0}
 
@@ -181,11 +190,13 @@ def build_run(d, msgs, next_created=None):
         elif t == "run":
             run_state, run_end, run_note = e.get("state", "done"), e["_ts"], e.get("note", "")
 
-    # Claude's tokens come from the session logs, per Claude stage window.
+    # Operator stages (plan/judge): close the final judge after a reporting tail.
+    roles = meta["roles"]
+    operator = roles["operator"]
     created = parse_ts(meta.get("created")) or (events[0]["_ts"] if events else None)
     cap = now if next_created is None else min(now, next_created)
     for s in stages:
-        if s["agent"] != "claude":
+        if s["stage"] not in ("plan", "judge"):
             continue
         end = s["end"]
         if end is None:
@@ -196,13 +207,16 @@ def build_run(d, msgs, next_created=None):
                     s["end"] = end
             else:
                 end = cap
-        u = claude_usage(msgs, s["start"], end)
-        s["tokens"] = {k: u[k] for k in ("input", "cached", "output")}
-        s["calls"] = u["calls"]
-    window_end = min(cap, run_end + JUDGE_TAIL) if run_end else cap
-    cu = claude_usage(msgs, created, window_end)
-    agents["claude"]["tokens"] = {k: cu[k] for k in ("input", "cached", "output")}
-    agents["claude"]["calls"] = cu["calls"]
+        # Only a Claude Code operator leaves a readable token log (its session transcript).
+        if operator == "claude" and s["agent"] == "claude":
+            u = claude_usage(msgs, s["start"], end)
+            s["tokens"] = {k: u[k] for k in ("input", "cached", "output")}
+            s["calls"] = u["calls"]
+    if operator == "claude":
+        window_end = min(cap, run_end + JUDGE_TAIL) if run_end else cap
+        cu = claude_usage(msgs, created, window_end)
+        agents["claude"]["tokens"] = {k: cu[k] for k in ("input", "cached", "output")}
+        agents["claude"]["calls"] = cu["calls"]
 
     for a, info in agents.items():
         st = open_stage(a)
@@ -221,6 +235,7 @@ def build_run(d, msgs, next_created=None):
 
     return {
         "id": meta["id"], "title": meta["title"], "created": iso(created),
+        "roles": roles, "operator_tokens_tracked": operator == "claude",
         "state": run_state, "ended": iso(run_end), "note": run_note,
         "elapsed_sec": int(((run_end or now) - created).total_seconds()) if created else 0,
         "stages": [{**s, "start": iso(s["start"]), "end": iso(s["end"]),
@@ -239,11 +254,80 @@ def state(selected):
     for d in dirs:                              # newest first
         r = build_run(d, msgs, newer_created)
         newer_created = parse_ts(r["created"])
-        runs.append({k: r[k] for k in ("id", "title", "created", "state", "total_tokens", "elapsed_sec")})
+        runs.append({k: r[k] for k in ("id", "title", "created", "state", "total_tokens", "elapsed_sec", "roles")})
         if (selected and r["id"] == selected) or (not selected and detail is None):
             detail = r
     return {"now": iso(datetime.now(timezone.utc)), "runs": runs, "run": detail,
             "claude_log_found": CLAUDE_DIR.is_dir()}
+
+
+# ---------- roles & agent availability ----------
+def read_roles():
+    try:
+        data = json.loads(ROLES_FILE.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        data = {}
+    for k in ROLE_KEYS:
+        data.setdefault(k, DEFAULT_ROLES[k])
+    data.setdefault("settings", {})
+    return data
+
+
+def write_roles(new):
+    data = read_roles()
+    picked = [new.get(k) for k in ROLE_KEYS]
+    if sorted(picked) != sorted(AGENTS):
+        raise ValueError("세 역할에 세 에이전트를 한 번씩 배정해야 합니다.")
+    for k in ROLE_KEYS:
+        data[k] = new[k]
+    tmp = ROLES_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, ROLES_FILE)
+    return data
+
+
+_avail_cache = {"ts": 0.0, "data": None}
+
+
+def _run(cmd, timeout=20):
+    import subprocess
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return p.returncode, (p.stdout or "").strip()
+    except (OSError, subprocess.SubprocessError):
+        return -1, ""
+
+
+def availability(force=False):
+    """Which agents can run headless right now (cached 2 minutes)."""
+    import glob
+    import shutil
+    if not force and _avail_cache["data"] and time.time() - _avail_cache["ts"] < 120:
+        return _avail_cache["data"]
+    res = {}
+    agy = shutil.which("agy")
+    res["antigravity"] = {"ok": bool(agy), "note": "agy CLI" if agy else "agy CLI를 찾을 수 없음"}
+    code, out = _run(["powershell", "-NoProfile", "-Command",
+                      "(Get-AppxPackage -Name 'OpenAI.Codex').InstallLocation"])
+    codex = Path(out.splitlines()[-1].strip()) / "app" / "resources" / "codex.exe" if out else None
+    res["codex"] = {"ok": bool(codex and codex.exists()), "note": "Codex 앱 내장 CLI" if codex and codex.exists() else "Codex 앱을 찾을 수 없음"}
+    cl = shutil.which("claude")
+    if not cl:
+        found = sorted(glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\Claude-Data\*\claude-code\*\*\claude.exe")),
+                       key=os.path.getmtime, reverse=True)
+        cl = found[0] if found else None
+    if not cl:
+        res["claude"] = {"ok": False, "note": "Claude Code CLI를 찾을 수 없음"}
+    else:
+        code, out = _run([cl, "auth", "status"])
+        try:
+            logged = json.loads(out).get("loggedIn", False)
+        except (json.JSONDecodeError, AttributeError):
+            logged = False
+        res["claude"] = {"ok": logged, "note": "로그인됨" if logged else "헤드리스 CLI 로그인 필요 (실행·검수 역할 불가)"}
+    _avail_cache.update(ts=time.time(), data=res)
+    return res
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -269,8 +353,31 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, json.dumps(state(sel), ensure_ascii=False), "application/json; charset=utf-8")
             except Exception as ex:  # keep the dashboard alive on a bad log line
                 self.send(500, json.dumps({"error": str(ex)}), "application/json")
+        elif url.path == "/api/roles":
+            force = "refresh" in parse_qs(url.query)
+            r = read_roles()
+            body = {"roles": {k: r[k] for k in ROLE_KEYS}, "settings": r.get("settings", {}), "agents": availability(force)}
+            self.send(200, json.dumps(body, ensure_ascii=False), "application/json; charset=utf-8")
         else:
             self.send(404, "not found", "text/plain")
+
+    def do_POST(self):
+        url = urlparse(self.path)
+        # localhost-only server; also refuse cross-site requests from other pages in the browser
+        origin = self.headers.get("Origin")
+        if origin and origin not in ALLOWED_ORIGINS:
+            return self.send(403, json.dumps({"error": "forbidden origin"}), "application/json")
+        if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            return self.send(415, json.dumps({"error": "json only"}), "application/json")
+        if url.path != "/api/roles":
+            return self.send(404, "not found", "text/plain")
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(min(n, 10000)) or b"{}")
+            data = write_roles(body)
+            self.send(200, json.dumps({"roles": {k: data[k] for k in ROLE_KEYS}}, ensure_ascii=False), "application/json; charset=utf-8")
+        except (ValueError, json.JSONDecodeError) as ex:
+            self.send(400, json.dumps({"error": str(ex)}, ensure_ascii=False), "application/json; charset=utf-8")
 
 
 if __name__ == "__main__":
