@@ -1,19 +1,33 @@
 {
   "operator": "claude",
-  "executor": "antigravity",
-  "reviewer": "codex",
+  "executor": "codex",
+  "reviewer": "antigravity",
   "settings": {
     "antigravity": {
-      "executor": { "model": "gemini-3.8-flash-medium" },
-      "reviewer": { "model": "gemini-3.8-flash-low" }
+      "executor": {
+        "model": "gemini-3.8-flash-medium"
+      },
+      "reviewer": {
+        "model": "gemini-3.8-flash-low"
+      }
     },
     "codex": {
-      "executor": { "effort": "medium" },
-      "reviewer": { "effort": "low" }
+      "executor": {
+        "effort": "medium"
+      },
+      "reviewer": {
+        "effort": "low"
+      }
     },
     "claude": {
-      "executor": { "model": "sonnet", "effort": "medium" },
-      "reviewer": { "model": "sonnet", "effort": "low" }
+      "executor": {
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "reviewer": {
+        "model": "sonnet",
+        "effort": "low"
+      }
     }
   }
 }
