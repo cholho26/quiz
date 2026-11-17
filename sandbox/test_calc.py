@@ -1,9 +1,9 @@
 import unittest
 
 try:
-    from sandbox.calc import add, subtract, multiply
+    from sandbox.calc import add, subtract, multiply, divide
 except ImportError:
-    from calc import add, subtract, multiply
+    from calc import add, subtract, multiply, divide
 
 
 class TestCalc(unittest.TestCase):
@@ -21,6 +21,17 @@ class TestCalc(unittest.TestCase):
         self.assertEqual(multiply(2, 3), 6)
         self.assertEqual(multiply(-2, 3), -6)
         self.assertEqual(multiply(0, 100), 0)
+
+    def test_divide(self):
+        self.assertEqual(divide(6, 3), 2)
+        self.assertEqual(divide(-6, 2), -3)
+        self.assertAlmostEqual(divide(1, 3), 1 / 3)
+
+    def test_divide_by_zero(self):
+        with self.assertRaises(ValueError):
+            divide(5, 0)
+        with self.assertRaises(ValueError):
+            divide(0, 0)
 
 
 if __name__ == '__main__':
