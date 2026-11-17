@@ -8,6 +8,15 @@
 | 실행 | Antigravity (`agy` CLI) | `orchestra\run-antigravity.ps1` |
 | 검수 | Codex (앱 내장 `codex.exe`, 읽기 전용) | `orchestra\review-codex.ps1` |
 
+## 토큰 절약 설계 (바꾸지 말 것)
+
+- 지시서는 경로로만 전달하고, 실행 보고는 10줄 이내로 받는다. Claude는 스크립트가 출력하는 요약만 보고, `exec-report.md`/`review.md`/`changes.diff`를 일부러 열지 않는다(필요한 경우 제외).
+- 실행 전 git 체크포인트를 자동으로 커밋하고, Codex에는 그 이후의 diff만 넘긴다. 결과물은 `orchestra/runs/` 밖에 만든다(runs는 git에서 제외됨).
+- Codex: 사용자 설정·플러그인·브라우저 도구를 끄고 `effort=low`로 검수. 복잡한 변경이면 `-Effort medium`.
+- Antigravity: 기본 모델 `gemini-3.8-flash-medium`. 어려운 작업만 `-Model`로 올린다.
+- 재시도는 같은 run 폴더에 `task-fix-N.md`를 만들고 `-Resume`으로 이전 Antigravity 대화를 이어간다.
+- 단계별 토큰 사용량은 run 폴더의 `usage.log`에 쌓인다.
+
 ## 작업 흐름
 
 사용자가 작업을 요청하면 `/orchestrate` 스킬의 절차를 따른다. 요약:
@@ -18,7 +27,7 @@
    → 결과 보고가 같은 폴더 `exec-report.md`에 저장됨
 3. **검수** — `powershell -ExecutionPolicy Bypass -File orchestra\review-codex.ps1 -TaskFile <task.md>`
    → `review.md`에 `VERDICT: PASS/FAIL` 과 이슈 목록
-4. **판단** — FAIL이면 이슈를 반영한 `task-fix-N.md`를 작성해 2~3단계를 반복(최대 3회).
+4. **판단** — FAIL이면 고칠 이슈만 담은 `task-fix-N.md`를 같은 run 폴더에 쓰고 `-Resume`으로 실행, 다시 검수(최대 3회).
    PASS면 Claude가 직접 결과물을 한 번 확인한 뒤 사용자에게 보고한다.
 
 ## 원칙
