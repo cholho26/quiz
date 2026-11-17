@@ -1,0 +1,30 @@
+# 3-에이전트 팀 운영 규칙
+
+이 폴더에서 Claude는 **오퍼레이터**다. 직접 구현하지 않고 다음 두 에이전트를 지휘한다.
+
+| 역할 | 에이전트 | 호출 방법 |
+|---|---|---|
+| 오퍼레이터 (계획·지시·판단) | Claude Code | 이 세션 |
+| 실행 | Antigravity (`agy` CLI) | `orchestra\run-antigravity.ps1` |
+| 검수 | Codex (앱 내장 `codex.exe`, 읽기 전용) | `orchestra\review-codex.ps1` |
+
+## 작업 흐름
+
+사용자가 작업을 요청하면 `/orchestrate` 스킬의 절차를 따른다. 요약:
+
+1. **계획** — 요청을 구체적인 작업 지시서로 만든다: `orchestra\runs\<YYYYMMDD-HHMMSS>-<slug>\task.md`
+   (목표, 산출물 경로, 완료 기준, 제약 사항을 명시)
+2. **실행** — `powershell -ExecutionPolicy Bypass -File orchestra\run-antigravity.ps1 -TaskFile <task.md>`
+   → 결과 보고가 같은 폴더 `exec-report.md`에 저장됨
+3. **검수** — `powershell -ExecutionPolicy Bypass -File orchestra\review-codex.ps1 -TaskFile <task.md>`
+   → `review.md`에 `VERDICT: PASS/FAIL` 과 이슈 목록
+4. **판단** — FAIL이면 이슈를 반영한 `task-fix-N.md`를 작성해 2~3단계를 반복(최대 3회).
+   PASS면 Claude가 직접 결과물을 한 번 확인한 뒤 사용자에게 보고한다.
+
+## 원칙
+
+- 실행은 Antigravity에게 맡긴다. Claude는 지시서 작성·결과 확인·최종 판단만 한다.
+- Codex는 파일을 수정하지 않는다(읽기 전용 샌드박스).
+- Antigravity는 헤드리스라 권한을 물을 수 없어 도구 사용이 자동 승인되며, 기본적으로 터미널은 `--sandbox`(제한 모드)로 돈다.
+  패키지 설치·네트워크 등 제한 없는 명령이 필요하면 `-FullAuto`로 샌드박스를 끈다 — 이때는 사용자에게 먼저 알린다.
+- 실행/검수는 오래 걸릴 수 있으니 백그라운드로 돌린다.
