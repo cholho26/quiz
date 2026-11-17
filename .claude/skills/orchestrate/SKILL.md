@@ -17,7 +17,8 @@ description: Claude(오퍼레이터)가 Antigravity(실행)와 Codex(검수)를 
 4. **검수**: `powershell -ExecutionPolicy Bypass -File orchestra/review-codex.ps1 -TaskFile <task.md>`
    - 변경이 크거나 까다로우면 `-Effort medium`.
 5. **판단** — 스크립트 출력(요약)만으로 판단한다. 보고서 파일은 필요할 때만 연다.
-   - FAIL → 같은 폴더에 고칠 이슈만 적은 `task-fix-1.md` 작성 →
-     `run-antigravity.ps1 -TaskFile <task-fix-1.md> -Resume` → `review-codex.ps1 -TaskFile <task-fix-1.md>`.
+   - FAIL → 같은 폴더에 고칠 이슈만 적은 `task-fix-1.md` 작성(관련 파일 경로 명시) →
+     `run-antigravity.ps1 -TaskFile <task-fix-1.md>` → `review-codex.ps1 -TaskFile <task-fix-1.md>`.
+     `-Resume`(이전 대화 이어가기)은 비캐시 입력이 약 2배라, 탐색이 많았던 큰 작업에서만 쓴다.
      최대 3회, 그래도 실패하면 사용자에게 보고.
    - PASS → `--- changed files` 목록으로 결과를 확인하고, 사용자에게 결과·검수 요약·run 폴더 경로·`usage.log` 합계를 보고.

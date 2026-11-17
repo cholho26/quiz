@@ -40,6 +40,10 @@ Set-Content $diffFile -Value $diff -Encoding UTF8
 if (-not $diff.Trim()) { Write-Output "VERDICT: FAIL`nISSUES: 1. No changes were made by the executor."; exit 1 }
 
 $taskText = Get-Content $TaskFile -Raw -Encoding UTF8
+$origTask = Join-Path $runDir "task.md"
+if ((Split-Path $TaskFile -Leaf) -ne "task.md" -and (Test-Path $origTask)) {
+    $taskText = (Get-Content $origTask -Raw -Encoding UTF8) + "`n`n" + $taskText   # a fix task builds on the original
+}
 if ([Text.Encoding]::UTF8.GetByteCount($diff) -le $MaxInlineDiffKB * 1024) {
     $diffPart = "Changes since checkpoint (git diff):`n$diff"
 } else {
