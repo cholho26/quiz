@@ -76,7 +76,14 @@ NOTES: at most 2 lines, or "none"
 
 Add-Event $runDir @{ type = "activity"; agent = $agent; text = "diff 검토 시작 ($([math]::Round([Text.Encoding]::UTF8.GetByteCount($diff)/1024,1)) KB)" }
 $before = Get-WorkspaceFingerprint $Workdir
-$res = Invoke-AgentRole -Agent $agent -Role "reviewer" -PromptFile $promptFile -RunDir $runDir -Workdir $Workdir -Roles $roles -TimeoutSec $TimeoutSec
+try {
+    $res = Invoke-AgentRole -Agent $agent -Role "reviewer" -PromptFile $promptFile -RunDir $runDir -Workdir $Workdir -Roles $roles -TimeoutSec $TimeoutSec
+} catch {
+    Finish-Review "FAIL" (Short "검수 스크립트 오류: $($_.Exception.Message)" 140)
+    Write-Output "[reviewer: $($script:AgentNames[$agent])] ERROR: $($_.Exception.Message)"
+    exit 1
+}
+if ($res -is [array]) { $res = $res | Where-Object { $_ -is [hashtable] } | Select-Object -Last 1 }   # stray pipeline output guard
 $tampered = (Get-WorkspaceFingerprint $Workdir) -ne $before
 
 $review = "$($res.response)".Trim()

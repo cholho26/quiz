@@ -126,7 +126,9 @@ function Invoke-Codex {
     if (Test-Path $outFile) { Remove-Item $outFile -Force }
     # slim Codex: no user config/plugins/MCP/browser tools
     $disable = 'apps','browser_use','browser_use_external','computer_use','image_generation','multi_agent','plugins','goals','skill_search','tool_suggest','sleep_tool','in_app_browser','remote_plugin','hooks'
-    $a = @("exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--json", "-C", $Workdir, "-c", "model_reasoning_effort=$effort", "-o", $outFile)
+    # --ignore-user-config also drops the Windows sandbox mode; without it every shell call fails (CreateProcess blocked)
+    $a = @("exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--json", "-C", $Workdir,
+        "-c", "model_reasoning_effort=$effort", "-c", 'windows.sandbox="unelevated"', "-o", $outFile)
     if ($Role -eq "reviewer") { $a += @("-s", "read-only") }
     elseif ($FullAuto) { $a += "--dangerously-bypass-approvals-and-sandbox" }
     else { $a += @("-s", "workspace-write") }

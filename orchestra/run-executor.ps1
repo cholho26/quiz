@@ -52,7 +52,15 @@ Work only inside $Workdir. Do not ask questions; make reasonable assumptions.
 Final reply: at most 10 short lines - what you changed, how you verified it, assumptions, anything undone.
 "@
 
-$res = Invoke-AgentRole -Agent $agent -Role "executor" -PromptFile $promptFile -RunDir $runDir -Workdir $Workdir -Roles $roles -FullAuto:$FullAuto -Resume:$Resume -TimeoutSec $TimeoutSec
+try {
+    $res = Invoke-AgentRole -Agent $agent -Role "executor" -PromptFile $promptFile -RunDir $runDir -Workdir $Workdir -Roles $roles -FullAuto:$FullAuto -Resume:$Resume -TimeoutSec $TimeoutSec
+} catch {
+    # never leave the dashboard stuck in "running"
+    Add-Event $runDir @{ type = "stage"; agent = $agent; stage = "exec"; state = "error"; attempt = $attempt; note = (Short "스크립트 오류: $($_.Exception.Message)" 140) }
+    Write-Output "[executor: $($script:AgentNames[$agent])] ERROR: $($_.Exception.Message)"
+    exit 1
+}
+if ($res -is [array]) { $res = $res | Where-Object { $_ -is [hashtable] } | Select-Object -Last 1 }   # stray pipeline output guard
 Write-Utf8 (Join-Path $runDir "exec-report.md") $res.response
 Write-Output "[executor: $($script:AgentNames[$agent])] ok=$($res.ok)"
 Write-Output $res.response.Trim()
