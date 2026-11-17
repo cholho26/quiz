@@ -1,9 +1,10 @@
-# Reviewer: Codex reviews ONLY the diff since the run's checkpoint, in a read-only sandbox.
+﻿# Reviewer: Codex reviews ONLY the diff since the run's checkpoint, in a read-only sandbox.
 # Token-saving design:
 #   - the diff is inlined in the prompt, so Codex doesn't have to explore the workspace
 #   - --ignore-user-config + disabled features drop the plugin/MCP/browser tool definitions
 #   - low reasoning effort by default; --ephemeral (no session files)
-#   - only the verdict/issues are printed (what Claude sees); token usage goes to usage.log
+#   - only the verdict/issues are printed (what Claude sees)
+# Live progress and tokens go to events.jsonl for the dashboard. PASS closes the run.
 # Usage: powershell -ExecutionPolicy Bypass -File orchestra\review-codex.ps1 -TaskFile <task.md> [-Effort low|medium|high] [-Model <id>]
 param(
     [Parameter(Mandatory = $true)][string]$TaskFile,
@@ -15,7 +16,9 @@ param(
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false   # no BOM when piping the prompt to codex
-if (-not $Workdir) { $Workdir = Split-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) -Parent }
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+. (Join-Path $here "lib.ps1")
+if (-not $Workdir) { $Workdir = Split-Path $here -Parent }
 
 $pkg = Get-AppxPackage -Name 'OpenAI.Codex'
 if (-not $pkg) { throw "Codex app (OpenAI.Codex) is not installed." }
@@ -26,8 +29,10 @@ $runDir = Split-Path $TaskFile -Parent
 $baseFile = Join-Path $runDir "base-commit.txt"
 $diffFile = Join-Path $runDir "changes.diff"
 $outFile = Join-Path $runDir "review.md"
-$usageLog = Join-Path $runDir "usage.log"
 if (-not (Test-Path $baseFile)) { throw "No base-commit.txt in $runDir - run run-antigravity.ps1 first." }
+
+$attempt = Get-Attempt $runDir "codex"
+Add-Event $runDir @{ type = "stage"; agent = "codex"; stage = "review"; state = "start"; attempt = $attempt; note = "effort=$Effort" }
 
 $ErrorActionPreference = "Continue"
 Push-Location $Workdir
@@ -37,7 +42,21 @@ try {
 } finally { Pop-Location }
 Set-Content $diffFile -Value $diff -Encoding UTF8
 
-if (-not $diff.Trim()) { Write-Output "VERDICT: FAIL`nISSUES: 1. No changes were made by the executor."; exit 1 }
+function Finish-Review([string]$verdict, [string]$note) {
+    Add-Event $runDir @{ type = "stage"; agent = "codex"; stage = "review"; state = "done"; attempt = $attempt; verdict = $verdict; note = $note }
+    if ($verdict -eq "PASS") {
+        Add-Event $runDir @{ type = "stage"; agent = "claude"; stage = "judge"; state = "start"; note = "결과 확인 후 보고" }
+        Add-Event $runDir @{ type = "run"; state = "done"; note = "검수 통과" }
+    } else {
+        Add-Event $runDir @{ type = "stage"; agent = "claude"; stage = "judge"; state = "start"; note = "수정 지시서 작성" }
+    }
+}
+
+if (-not $diff.Trim()) {
+    Finish-Review "FAIL" "변경 사항 없음"
+    Write-Output "VERDICT: FAIL`nISSUES: 1. No changes were made by the executor."
+    exit 1
+}
 
 $taskText = Get-Content $TaskFile -Raw -Encoding UTF8
 $origTask = Join-Path $runDir "task.md"
@@ -71,17 +90,25 @@ foreach ($f in $disable) { $codexArgs += @("--disable", $f) }
 if ($Model) { $codexArgs += @("-m", $Model) }
 $codexArgs += "-"   # prompt via stdin (avoids Windows argument-quoting/length limits)
 
-$events = $prompt | & $codex @codexArgs 2>$null
-$code = $LASTEXITCODE
-
-$in = 0; $cached = 0; $out = 0; $think = 0
-foreach ($line in $events) {
-    if ($line -match '"turn.completed"') {
-        try { $u = ($line | ConvertFrom-Json).usage; $in += $u.input_tokens; $cached += $u.cached_input_tokens; $out += $u.output_tokens; $think += $u.reasoning_output_tokens } catch {}
+Add-Event $runDir @{ type = "activity"; agent = "codex"; text = "diff 검토 시작 ($([math]::Round([Text.Encoding]::UTF8.GetByteCount($diff)/1024,1)) KB)" }
+$prompt | & $codex @codexArgs 2>$null | ForEach-Object {
+    try { $ev = $_ | ConvertFrom-Json } catch { return }
+    if ($ev.type -eq "item.started" -and $ev.item.type -eq "command_execution") {
+        Add-Event $runDir @{ type = "activity"; agent = "codex"; text = (Short "명령: $($ev.item.command)") }
+    } elseif ($ev.type -eq "item.completed" -and $ev.item.type -eq "agent_message") {
+        Add-Event $runDir @{ type = "activity"; agent = "codex"; text = "판정 작성" }
+    } elseif ($ev.type -eq "turn.completed" -and $ev.usage) {
+        $u = $ev.usage
+        Add-Event $runDir @{ type = "usage"; agent = "codex"; input = ([int]$u.input_tokens - [int]$u.cached_input_tokens); cached = [int]$u.cached_input_tokens; output = ([int]$u.output_tokens + [int]$u.reasoning_output_tokens) }
     }
 }
-"$(Get-Date -Format s) codex effort=$Effort in=$in cached=$cached out=$out think=$think" | Add-Content $usageLog -Encoding UTF8
+$code = $LASTEXITCODE
 
-if (Test-Path $outFile) { (Get-Content $outFile -Raw -Encoding UTF8).Trim() } else { Write-Output "(no review output; exit=$code)" }
-Write-Output "[codex exit=$code tokens in=$in (cached $cached) out=$out]"
+$review = if (Test-Path $outFile) { (Get-Content $outFile -Raw -Encoding UTF8).Trim() } else { "" }
+$verdict = if ($review -match "VERDICT:\s*PASS") { "PASS" } else { "FAIL" }
+$issues = if ($review -match "(?s)ISSUES:\s*(.+?)(\r?\nNOTES:|$)") { Short $Matches[1] 140 } else { "" }
+Finish-Review $verdict $issues
+
+if ($review) { $review } else { Write-Output "(no review output; exit=$code)" }
+Write-Output "[codex exit=$code]"
 exit $code

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "orchestra-dashboard",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["orchestra/dashboard/server.py"],
+      "port": 8765
+    }
+  ]
+}

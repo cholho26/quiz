@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이전트 작업 현황</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --line: #e4e1da; --text: #1f1e1c; --muted: #6f6b63; --soft: #f0eee9;
+  --claude: #c8643f; --agy: #3b6fe0; --codex: #13926f;
+  --ok: #1f8a4c; --warn: #b7791f; --err: #c0392b;
+  --c-input: #8a8578; --c-cached: #cfcac0; --c-output: #2f2d29;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171716; --panel: #212120; --line: #33322f; --text: #ecebe7; --muted: #9c988f; --soft: #2a2927;
+    --claude: #e08a66; --agy: #7aa2ff; --codex: #3fc39b;
+    --ok: #4cc27f; --warn: #e2a84b; --err: #ef6b5b;
+    --c-input: #9c968a; --c-cached: #4a4843; --c-output: #ecebe7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 16px; margin: 0; font-weight: 700; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-left: auto; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.dot.off { background: var(--err); }
+.wrap { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; padding: 12px 16px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.panel h2 { font-size: 13px; margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+.runs { list-style: none; margin: 0; padding: 6px; max-height: calc(100vh - 110px); overflow: auto; }
+.runs li { padding: 9px 10px; border-radius: 7px; cursor: pointer; }
+.runs li:hover { background: var(--soft); }
+.runs li.sel { background: var(--soft); outline: 1px solid var(--line); }
+.runs .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runs .m { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; }
+.s-running, .s-working { color: var(--agy); } .s-waiting { color: var(--warn); } .s-done { color: var(--ok); }
+.s-failed, .s-error { color: var(--err); } .s-idle { color: var(--muted); }
+main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.head { padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.head .title { font-size: 18px; font-weight: 700; flex: 1 1 320px; min-width: 0; }
+.kpi { display: flex; flex-direction: column; }
+.kpi b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 1100px) { .agents { grid-template-columns: 1fr; } }
+.agent { padding: 14px 16px; border-top: 4px solid var(--c); }
+.agent .row { display: flex; align-items: center; gap: 8px; }
+.agent .name { font-weight: 700; font-size: 15px; }
+.agent .role { color: var(--muted); font-size: 12px; }
+.agent .act { margin: 10px 0; min-height: 42px; font-size: 13px; color: var(--muted); word-break: break-all; }
+.agent .act b { color: var(--text); font-weight: 600; }
+.pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--c); animation: p 1.2s infinite; }
+@keyframes p { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+.tok { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; font-size: 12px; color: var(--muted); }
+.tok b { display: block; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
+.bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--soft); margin-top: 8px; }
+.bar i { display: block; height: 100%; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); padding: 0 16px 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.flow { padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.step { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; padding: 9px 12px; min-width: 170px; flex: 0 1 220px; background: var(--panel); }
+.step.running { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 35%, transparent); }
+.step .st { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.step .sub { font-size: 12px; color: var(--muted); }
+.step .note { font-size: 12px; margin-top: 4px; word-break: break-all; }
+.arrow { align-self: center; color: var(--muted); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+.feed { list-style: none; margin: 0; padding: 6px 14px 12px; max-height: 380px; overflow: auto; }
+.feed li { display: grid; grid-template-columns: 64px 92px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.feed .ag { font-weight: 700; color: var(--c); }
+.feed time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.feed span { word-break: break-all; }
+.chart { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.chart .lbl { display: flex; justify-content: space-between; font-size: 13px; }
+.chart .lbl b { font-variant-numeric: tabular-nums; }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+.note-small { font-size: 12px; color: var(--muted); padding: 0 16px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>에이전트 작업 현황</h1>
+  <span style="font-size:12px;color:var(--muted)">Claude 계획·판단 → Antigravity 실행 → Codex 검수</span>
+  <span class="live"><span class="dot" id="dot"></span><span id="liveTxt">연결 중…</span></span>
+</header>
+<div class="wrap">
+  <aside class="panel">
+    <h2>작업 목록</h2>
+    <ul class="runs" id="runs"></ul>
+  </aside>
+  <main id="main"><div class="panel empty">불러오는 중…</div></main>
+</div>
+<script>
+const AG = {
+  claude: { name: "Claude Code", role: "오퍼레이터 · 계획/판단", c: "var(--claude)" },
+  antigravity: { name: "Antigravity", role: "실행 · 코딩", c: "var(--agy)" },
+  codex: { name: "Codex", role: "검수 · 읽기 전용", c: "var(--codex)" },
+};
+const STAGE = { plan: "계획", exec: "실행", review: "검수", judge: "판단" };
+const STATE = { running: "진행 중", waiting: "대기", done: "완료", failed: "실패", error: "오류", working: "작업 중", idle: "대기" };
+let selected = null, last = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(n || 0);
+const dur = s => s < 60 ? s + "초" : s < 3600 ? Math.floor(s / 60) + "분 " + (s % 60) + "초" : Math.floor(s / 3600) + "시간 " + Math.floor(s % 3600 / 60) + "분";
+const hm = iso => iso ? new Date(iso).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "";
+const tot = t => (t.input || 0) + (t.cached || 0) + (t.output || 0);
+
+function bar(t, max) {
+  const w = v => max ? (v / max * 100).toFixed(2) + "%" : "0";
+  return `<div class="bar"><i style="width:${w(t.input)};background:var(--c-input)"></i><i style="width:${w(t.cached)};background:var(--c-cached)"></i><i style="width:${w(t.output)};background:var(--c-output)"></i></div>`;
+}
+
+function renderRuns(runs) {
+  const el = document.getElementById("runs");
+  if (!runs.length) { el.innerHTML = `<li class="empty">아직 작업이 없습니다</li>`; return; }
+  el.innerHTML = runs.map(r => `
+    <li class="${r.id === (selected || runs[0].id) ? "sel" : ""}" data-id="${esc(r.id)}">
+      <div class="t">${esc(r.title)}</div>
+      <div class="m"><span class="badge s-${r.state}">${STATE[r.state] || r.state}</span>${fmt(r.total_tokens)} 토큰 · ${hm(r.created)}</div>
+    </li>`).join("");
+  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => { selected = li.dataset.id; tick(); });
+}
+
+function renderRun(r) {
+  const main = document.getElementById("main");
+  if (!r) { main.innerHTML = `<div class="panel empty">작업을 시작하면 여기에 실시간으로 표시됩니다.<br>Claude에게 작업을 지시해 보세요.</div>`; return; }
+  const maxTok = Math.max(1, ...Object.values(r.agents).map(a => a.total));
+
+  const agents = Object.entries(AG).map(([k, m]) => {
+    const a = r.agents[k], t = a.tokens;
+    const working = a.state === "working";
+    const act = working
+      ? `<b>${STAGE[a.stage] || ""} 중</b>${a.activity ? " · " + esc(a.activity) : ""}`
+      : a.state === "done" ? `마지막: ${esc(a.activity || "완료")}` : "대기 중";
+    return `<div class="panel agent" style="--c:${m.c}">
+      <div class="row">${working ? '<span class="pulse"></span>' : ""}<span class="name">${m.name}</span>
+        <span class="badge s-${a.state}" style="margin-left:auto">${STATE[a.state]}</span></div>
+      <div class="role">${m.role}${k === "claude" && a.calls ? ` · 응답 ${a.calls}회` : ""}</div>
+      <div class="act">${act}</div>
+      <div class="tok"><div>신규 입력<b>${fmt(t.input)}</b></div><div>캐시 읽기<b>${fmt(t.cached)}</b></div><div>출력<b>${fmt(t.output)}</b></div></div>
+      ${bar(t, maxTok)}
+    </div>`;
+  }).join("");
+
+  const flow = r.stages.length ? r.stages.map((s, i) => {
+    const m = AG[s.agent] || { name: s.agent, c: "var(--muted)" };
+    const verdict = s.verdict ? `<span class="badge ${s.verdict === "PASS" ? "s-done" : "s-failed"}">${s.verdict}</span>` : `<span class="badge s-${s.state}">${STATE[s.state] || s.state}</span>`;
+    return `${i ? '<span class="arrow">→</span>' : ""}<div class="step ${s.state}" style="--c:${m.c}">
+      <div class="st"><span>${STAGE[s.stage] || s.stage}${s.attempt > 1 ? ` #${s.attempt}` : ""}</span>${verdict}</div>
+      <div class="sub">${m.name} · ${dur(s.duration_sec)} · ${fmt(tot(s.tokens))} 토큰</div>
+      ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}
+    </div>`;
+  }).join("") : `<div class="empty">아직 단계가 없습니다</div>`;
+
+  const feed = r.activities.length ? r.activities.map(x => {
+    const m = AG[x.agent] || { name: x.agent, c: "var(--muted)" };
+    return `<li style="--c:${m.c}"><time>${hm(x.ts)}</time><span class="ag">${m.name}</span><span>${esc(x.text)}</span></li>`;
+  }).join("") : `<li class="empty" style="display:block">활동 기록이 없습니다</li>`;
+
+  const chart = Object.entries(AG).map(([k, m]) => {
+    const a = r.agents[k];
+    const pct = r.total_tokens ? Math.round(a.total / r.total_tokens * 100) : 0;
+    return `<div><div class="lbl"><span style="color:${m.c};font-weight:700">${m.name}</span><b>${fmt(a.total)} (${pct}%)</b></div>${bar(a.tokens, maxTok)}</div>`;
+  }).join("");
+
+  main.innerHTML = `
+    <div class="panel head">
+      <div class="title">${esc(r.title)}</div>
+      <div class="kpi"><b><span class="badge s-${r.state}">${STATE[r.state] || r.state}</span></b><span>상태</span></div>
+      <div class="kpi"><b>${dur(r.elapsed_sec)}</b><span>경과 시간</span></div>
+      <div class="kpi"><b>${fmt(r.total_tokens)}</b><span>총 토큰</span></div>
+    </div>
+    <div class="agents">${agents}</div>
+    <div class="panel"><h2>단계별 진행</h2><div class="flow">${flow}</div></div>
+    <div class="cols">
+      <div class="panel"><h2>실시간 활동</h2><ul class="feed">${feed}</ul></div>
+      <div class="panel"><h2>에이전트별 토큰 사용</h2><div class="chart">${chart}</div>
+        <div class="legend"><span><i style="background:var(--c-input)"></i>신규 입력</span><span><i style="background:var(--c-cached)"></i>캐시 읽기(저렴)</span><span><i style="background:var(--c-output)"></i>출력(사고 포함)</span></div>
+        <div class="note-small">Claude 토큰은 이 작업 시간대의 Claude Code 세션 기록에서 집계합니다(같은 시간에 한 다른 대화도 포함될 수 있음).</div>
+      </div>
+    </div>`;
+}
+
+async function tick() {
+  try {
+    const res = await fetch("/api/state" + (selected ? "?run=" + encodeURIComponent(selected) : ""), { cache: "no-store" });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    document.getElementById("dot").className = "dot";
+    document.getElementById("liveTxt").textContent = "실시간 · " + hm(data.now);
+    const sig = JSON.stringify([data.runs, data.run]);
+    if (sig !== last) { last = sig; renderRuns(data.runs); renderRun(data.run); }
+  } catch (e) {
+    document.getElementById("dot").className = "dot off";
+    document.getElementById("liveTxt").textContent = "연결 끊김 — 서버를 확인하세요";
+  }
+}
+tick();
+setInterval(tick, 2000);
+</script>
+</body>
+</html>
