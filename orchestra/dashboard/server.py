@@ -8,8 +8,6 @@ Serves http://127.0.0.1:8765 (localhost only). Standard library only.
 import json
 import os
 import re
-import sys
-import time
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -100,7 +98,8 @@ def claude_usage(msgs, start, end):
 def list_run_dirs():
     if not RUNS.is_dir():
         return []
-    return sorted([d for d in RUNS.iterdir() if d.is_dir()], key=lambda d: d.name, reverse=True)
+    dirs = [d for d in RUNS.iterdir() if d.is_dir()]
+    return sorted(dirs, key=lambda d: parse_ts(run_meta(d)["created"]) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
 
 
 def run_meta(d):
@@ -130,6 +129,11 @@ def build_run(d, msgs, next_created=None):
     events = [e for e in events if e["_ts"]]
     events.sort(key=lambda e: e["_ts"])
     now = datetime.now(timezone.utc)
+    if not events:   # run made before progress logging existed
+        z = {"tokens": empty_tokens(), "state": "idle", "activity": "", "activity_ts": None, "total": 0}
+        return {"id": meta["id"], "title": meta["title"], "created": meta["created"], "state": "nolog",
+                "ended": None, "note": "진행 기록 없음", "elapsed_sec": 0, "stages": [], "activities": [],
+                "agents": {a: dict(z) for a in ("claude", "antigravity", "codex")}, "total_tokens": 0}
 
     stages, activities = [], []
     agents = {a: {"tokens": empty_tokens(), "state": "idle", "activity": "", "activity_ts": None}

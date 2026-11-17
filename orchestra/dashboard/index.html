@@ -38,7 +38,7 @@ header h1 { font-size: 16px; margin: 0; font-weight: 700; }
 .runs .m { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; }
 .s-running, .s-working { color: var(--agy); } .s-waiting { color: var(--warn); } .s-done { color: var(--ok); }
-.s-failed, .s-error { color: var(--err); } .s-idle { color: var(--muted); }
+.s-failed, .s-error { color: var(--err); } .s-idle, .s-nolog { color: var(--muted); }
 main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .head { padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
 .head .title { font-size: 18px; font-weight: 700; flex: 1 1 320px; min-width: 0; }
@@ -102,7 +102,7 @@ const AG = {
   codex: { name: "Codex", role: "검수 · 읽기 전용", c: "var(--codex)" },
 };
 const STAGE = { plan: "계획", exec: "실행", review: "검수", judge: "판단" };
-const STATE = { running: "진행 중", waiting: "대기", done: "완료", failed: "실패", error: "오류", working: "작업 중", idle: "대기" };
+const STATE = { running: "진행 중", waiting: "대기", done: "완료", failed: "실패", error: "오류", working: "작업 중", idle: "대기", nolog: "기록 없음" };
 let selected = null, last = null;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

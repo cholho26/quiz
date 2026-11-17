@@ -15,13 +15,20 @@
 - Codex: 사용자 설정·플러그인·브라우저 도구를 끄고 `effort=low`로 검수. 복잡한 변경이면 `-Effort medium`.
 - Antigravity: 기본 모델 `gemini-3.8-flash-medium`. 어려운 작업만 `-Model`로 올린다.
 - 재시도는 같은 run 폴더에 고칠 점만 적은 `task-fix-N.md`를 만들어 **새 대화로** 실행한다(측정 결과 `-Resume`은 이전 대화 전체를 다시 실어 비캐시 입력이 2배가 됨). `-Resume`은 작업 폴더를 오래 탐색해야 했던 큰 작업에서만 쓴다.
-- 단계별 토큰 사용량은 run 폴더의 `usage.log`에 쌓인다.
+- 단계별 진행과 토큰 사용량은 run 폴더의 `events.jsonl`에 쌓이고 대시보드에서 본다.
+
+## 실시간 대시보드
+
+- `python orchestra/dashboard/server.py` → http://127.0.0.1:8765 (앱에서는 launch 설정 `orchestra-dashboard`)
+- 각 에이전트의 상태, 현재 하는 일, 단계별 진행(계획→실행→검수→판단), 토큰(신규 입력/캐시/출력)을 2초마다 갱신해 보여 준다.
+- 데이터 출처: run 폴더의 `events.jsonl`(스크립트가 기록) + Claude Code 세션 기록(`~/.claude/projects/...`)의 토큰.
+- 작업은 반드시 `orchestra/new-run.ps1`로 시작해야 대시보드에 "계획" 단계부터 잡힌다.
 
 ## 작업 흐름
 
 사용자가 작업을 요청하면 `/orchestrate` 스킬의 절차를 따른다. 요약:
 
-1. **계획** — 요청을 구체적인 작업 지시서로 만든다: `orchestra\runs\<YYYYMMDD-HHMMSS>-<slug>\task.md`
+1. **계획** — `powershell -ExecutionPolicy Bypass -File orchestra\new-run.ps1 -Slug <slug> -Title "<요청 요약>"`로 run 폴더를 만들고(출력된 경로 사용), 그 안에 `task.md` 작업 지시서를 쓴다
    (목표, 산출물 경로, 완료 기준, 제약 사항을 명시)
 2. **실행** — `powershell -ExecutionPolicy Bypass -File orchestra\run-antigravity.ps1 -TaskFile <task.md>`
    → 결과 보고가 같은 폴더 `exec-report.md`에 저장됨
