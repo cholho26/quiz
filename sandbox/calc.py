@@ -15,3 +15,7 @@ def divide(a, b):
         raise ValueError("Cannot divide by zero")
     return a / b
 
+
+def power(base, exp):
+    return base ** exp
+

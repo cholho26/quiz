@@ -73,5 +73,6 @@ try {
 Write-Output "--- changed files"
 $stat
 $summary = if ($stat) { Short (($stat | Select-Object -Last 1) -join "") 120 } else { "변경 없음" }
-Add-Event $runDir @{ type = "stage"; agent = $agent; stage = "exec"; state = $(if ($res.ok) { "done" } else { "error" }); attempt = $attempt; note = $summary }
-if (-not $res.ok) { exit 1 }
+$ok = $res.ok -and [bool]$stat   # an executor that changed nothing did not do the task
+Add-Event $runDir @{ type = "stage"; agent = $agent; stage = "exec"; state = $(if ($ok) { "done" } else { "error" }); attempt = $attempt; note = $summary }
+if (-not $ok) { exit 1 }

@@ -1,9 +1,9 @@
 import unittest
 
 try:
-    from sandbox.calc import add, subtract, multiply, divide
+    from sandbox.calc import add, subtract, multiply, divide, power
 except ImportError:
-    from calc import add, subtract, multiply, divide
+    from calc import add, subtract, multiply, divide, power
 
 
 class TestCalc(unittest.TestCase):
@@ -32,6 +32,9 @@ class TestCalc(unittest.TestCase):
             divide(5, 0)
         with self.assertRaises(ValueError):
             divide(0, 0)
+
+    def test_power(self):
+        self.assertEqual(power(2, 10), 1024)
 
 
 if __name__ == '__main__':
