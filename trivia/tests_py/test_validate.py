@@ -62,6 +62,10 @@ class ValidationTests(unittest.TestCase):
         for url in ("https://science.nasa.gov/", "https://science.nasa.gov/file.pdf", "https://science.nasa.gov/download?id=2"):
             self.assertTrue(self.failed(self.validate(question([url, "https://www.nasa.gov/page/"])), "출처"), url)
 
+    def test_trusted_suffix_allows_go_kr_and_keeps_wikipedia_denied(self):
+        self.assertFalse(self.failed(self.validate(question(["https://new-agency.go.kr/page", "https://www.nasa.gov/page/"])), "신뢰 도메인"))
+        self.assertTrue(self.failed(self.validate(question(["https://ko.wikipedia.org/wiki/X", "https://www.nasa.gov/page/"])), "신뢰 도메인"))
+
     def test_private_ip_is_rejected_before_fetch(self):
         with self.assertRaises(ValueError):
             fetch_page("https://127.0.0.1/admin", resolver=lambda host: False)
@@ -185,6 +189,7 @@ class ApiTests(unittest.TestCase):
                 "README.md": "readme",
                 "css/style.css": "body{}",
                 "js/admin.js": "admin js",
+                "js/app.js": "app js",
                 "data/questions.json": "[]",
                 "data/source-checks.json": "[]",
                 "admin/validate.py": "private code",
@@ -211,14 +216,16 @@ class ApiTests(unittest.TestCase):
                         response = connection.getresponse(); response.read()
                         self.assertEqual(response.status, 404, path)
                         self.assertEqual(response.getheader("X-Content-Type-Options"), "nosniff")
-                    for path in ("/index.html", "/admin.html", "/css/style.css", "/js/admin.js", "/data/questions.json"):
+                    for path in ("/index.html", "/admin.html", "/css/style.css", "/js/admin.js", "/js/app.js", "/data/questions.json"):
                         connection.request("GET", path)
                         response = connection.getresponse(); response.read()
                         self.assertEqual(response.status, 200, path)
                         self.assertEqual(response.getheader("X-Content-Type-Options"), "nosniff")
                         if path == "/admin.html":
-                            self.assertEqual(response.getheader("Cache-Control"), "no-store")
+                            self.assertEqual(response.getheader("Cache-Control"), "no-cache")
                         if path == "/data/questions.json":
+                            self.assertEqual(response.getheader("Cache-Control"), "no-cache")
+                        if path in ("/js/admin.js", "/js/app.js"):
                             self.assertEqual(response.getheader("Cache-Control"), "no-cache")
                 finally:
                     connection.close(); httpd.shutdown(); httpd.server_close(); thread.join(timeout=2)

@@ -22,6 +22,13 @@
       </form>
       <div id="editor" hidden>
         <div class="admin-heading"><p id="category-counts" class="category-counts"></p><button id="logout" class="secondary" type="button">로그아웃</button></div>
+        <section class="xlsx-tools" aria-labelledby="xlsx-title">
+          <h2 id="xlsx-title">엑셀 문항 관리</h2>
+          <div class="admin-actions"><button id="export-xlsx" class="secondary" type="button">엑셀로 내려받기</button><button id="template-xlsx" class="secondary" type="button">빈 양식 내려받기</button></div>
+          <label for="xlsx-file">엑셀 올리기</label><input id="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <button id="import-xlsx" class="primary full" type="button">선택한 파일 올리기</button>
+          <div id="xlsx-results" aria-live="polite"></div>
+        </section>
         <form id="question-form">
           <label for="category">카테고리</label>
           <select id="category" required>

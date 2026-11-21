@@ -14,6 +14,8 @@
 
 저장소 루트에서 `node --test trivia/tests/`로 JavaScript 테스트를, `python -m unittest discover -s trivia/tests_py`로 파이썬 검증기와 API 테스트를 실행합니다.
 
+관리자 엑셀 기능은 로그인 후 문항 엑셀을 내려받거나 빈 양식을 내려받아 사용할 수 있습니다. 양식의 첫 행 머리글은 이름으로 인식하므로 열 순서를 바꿔도 됩니다. `카테고리`, `문제`, `보기1`~`보기4`, `정답(1~4)`, `해설`을 채우고, 출처마다 기관·제목·HTTPS URL·본문 확인 키워드를 입력합니다. 키워드는 쉼표로 구분하며 출처는 서로 다른 기관 두 곳 이상이어야 합니다. 작성한 `.xlsx` 파일을 관리자 화면에서 올리면 각 문항의 출처·정답을 검사하고, 통과한 문항만 추가합니다. 한 번에 최대 200행, 파일 크기 2MB까지 처리합니다.
+
 출처 목록과 자동 점검 결과는 `trivia/data/SOURCES.md`, `trivia/data/source-checks.json`에 있습니다. 출처 URL 자동 확인은 저장소 루트에서 `node trivia/tools/verify-sources.js`로 실행합니다.
 
 ## 폴더 구조
