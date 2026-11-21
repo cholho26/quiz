@@ -1,44 +1,44 @@
 # 문제별 출처 확인 표
 
-| ID | 카테고리 | 정답 | 출처 기관 1 | 출처 기관 2 | 확인 날짜 | 비고 |
-|---|---|---|---|---|---|---|
-| kh-001 | 한국사 | 세종 | 한국민족문화대백과사전 (훈민정음) | 국사편찬위원회 우리역사넷 (훈민정음 반포) | 2026-11-21 | 검증 완료 |
-| kh-002 | 한국사 | 경국대전 | 한국민족문화대백과사전 (경국대전) | 국가유산청 국가유산포털 (경국대전) | 2026-11-21 | 검증 완료 |
-| kh-003 | 한국사 | 명량해전 | 한국민족문화대백과사전 (명량대첩) | 국가유산청 국가유산포털 (난중일기) | 2026-11-21 | 검증 완료 |
-| kh-004 | 한국사 | 문무왕 | 한국민족문화대백과사전 (문무왕) | 국사편찬위원회 우리역사넷 (기벌포 전투와 삼국 통일) | 2026-11-21 | 검증 완료 |
-| kh-005 | 한국사 | 영조 | 한국민족문화대백과사전 (영조) | 국가유산청 국가유산포털 (탕평비) | 2026-11-21 | 검증 완료 |
-| kh-006 | 한국사 | 대조영 | 한국민족문화대백과사전 (대조영) | 동북아역사재단 (발해사) | 2026-11-21 | 검증 완료 |
-| kh-007 | 한국사 | 훈요 10조 | 한국민족문화대백과사전 (훈요십조) | 국사편찬위원회 우리역사넷 (훈요 10조) | 2026-11-21 | 검증 완료 |
-| kh-008 | 한국사 | 1919년 | 한국민족문화대백과사전 (3·1운동) | 국가기록원 (3·1독립선언서) | 2026-11-21 | 검증 완료 |
-| kh-009 | 한국사 | 무령왕릉 | 국가유산청 국가유산포털 (무령왕릉) | 한국민족문화대백과사전 (무령왕릉) | 2026-11-21 | 검증 완료 |
-| kh-010 | 한국사 | 자격루 | 한국민족문화대백과사전 (자격루) | 국가유산청 국가유산포털 (창경궁 자격루) | 2026-11-21 | 검증 완료 |
-| sc-001 | 과학 | H2O | PubChem (NIH/NLM) (Water Molecule) | USGS (미국지질조사국) (Water Science School) | 2026-11-21 | 검증 완료 |
-| sc-002 | 과학 | 목성 | NASA Science (Jupiter Overview) | 한국천문연구원 (행성 정보 목성) | 2026-11-21 | 검증 완료 |
-| sc-003 | 과학 | 광합성 | 한국민족문화대백과사전 (광합성) | 사이언스올 (광합성 기초) | 2026-11-21 | 검증 완료 |
-| sc-004 | 과학 | 전자 | 한국물리학회 (물리학백과 전자) | 국립중앙과학관 (물질과 원자 구조) | 2026-11-21 | 검증 완료 |
-| sc-005 | 과학 | 0℃ | 한국표준과학연구원 (온도 표준) | NIST (미국국립표준기술원) (SI Base Units) | 2026-11-21 | 검증 완료 |
-| sc-006 | 과학 | 질소 | 기상청 (대기 조성과 기후) | NASA Earth Observatory (Earth Atmosphere) | 2026-11-21 | 검증 완료 |
-| sc-007 | 과학 | 아이작 뉴턴 | 영국 왕립학회 (The Royal Society) (Isaac Newton Archive) | 국립중앙과학관 (뉴턴의 운동과 중력 법칙) | 2026-11-21 | 검증 완료 |
-| sc-008 | 과학 | 심장 | 국립보건연구원 (심혈관 건강 정보) | 서울대학교병원 의학정보 (심장의 구조와 기능) | 2026-11-21 | 검증 완료 |
-| sc-009 | 과학 | 진공 | 한국물리학회 (음파와 파동) | NASA Science (Sound in Space) | 2026-11-21 | 검증 완료 |
-| sc-010 | 과학 | DNA | NHGRI (미국국립인간유전체연구소) (Deoxyribonucleic Acid (DNA)) | 질병관리청 (유전체 정보) | 2026-11-21 | 검증 완료 |
-| ge-001 | 지리 | 한라산 | 국가유산청 국가유산포털 (한라산천연보호구역) | 국립공원공단 (한라산국립공원) | 2026-11-21 | 검증 완료 |
-| ge-002 | 지리 | 태평양 | NOAA (미국해양대기청) (Pacific Ocean Science) | 국립해양조사원 (해양정보서비스 태평양) | 2026-11-21 | 검증 완료 |
-| ge-003 | 지리 | 러시아 | 국가통계포털 (러시아 국가정보) | CIA (The World Factbook) | 2026-11-21 | 검증 완료 |
-| ge-004 | 지리 | 나일강 | NASA Earth Observatory (Nile River Basin) | 유네스코한국위원회 (세계유산 나일강 유역) | 2026-11-21 | 검증 완료 |
-| ge-005 | 지리 | 캔버라 | Australian Government (호주 연방정부 개관) | 대한민국 정책브리핑 (호주 국가 기본정보) | 2026-11-21 | 검증 완료 |
-| ge-006 | 지리 | 안데스산맥 | USGS (미국지질조사국) (Andes Mountain Geology) | NASA Earth Observatory (Andes Range Earth View) | 2026-11-21 | 검증 완료 |
-| ge-007 | 지리 | 우랄산맥 | NASA Earth Observatory (Ural Mountains Features) | 국토지리정보원 (세계지리지명 우랄산맥) | 2026-11-21 | 검증 완료 |
-| ge-008 | 지리 | 사하라사막 | NASA Earth Observatory (Sahara Dust Dynamics) | 기상청 (사막화와 기상현상) | 2026-11-21 | 검증 완료 |
-| ge-009 | 지리 | 독도 | 국가유산청 국가유산포털 (독도 천연보호구역) | 대한민국 정책브리핑 (우리 영토 독도) | 2026-11-21 | 검증 완료 |
-| ge-010 | 지리 | 히말라야산맥 | NASA Earth Observatory (Mount Everest Topography) | 국토지리정보원 (세계지리지명 히말라야) | 2026-11-21 | 검증 완료 |
-| gk-001 | 일반상식 | 5개 | 대한체육회 (올림픽 헌장과 오륜) | 국립국어원 (표준국어대사전 오륜기) | 2026-11-21 | 검증 완료 |
-| gk-002 | 일반상식 | 한국은행 | 한국은행 (화폐발행 및 중앙은행의 기능) | 법제처 국가법령정보센터 (한국은행법) | 2026-11-21 | 검증 완료 |
-| gk-003 | 일반상식 | 국회 | 법제처 국가법령정보센터 (대한민국 헌법) | 대한민국 국회 (국회의 권한과 입법 절차) | 2026-11-21 | 검증 완료 |
-| gk-004 | 일반상식 | 지구의 날 | EPA (미국환경보호청) (Earth Day Information) | 한국환경공단 (지구의 날 환경 캠페인) | 2026-11-21 | 검증 완료 |
-| gk-005 | 일반상식 | 뉴욕 | United Nations (UN Headquarters Visit) | 대한민국 정책브리핑 (국제기구 UN 소개) | 2026-11-21 | 검증 완료 |
-| gk-006 | 일반상식 | 다이너마이트 | The Nobel Prize (Alfred Nobel Life and Inventions) | 국립중앙과학관 (노벨과 발명의 역사) | 2026-11-21 | 검증 완료 |
-| gk-007 | 일반상식 | 조선왕조실록 | 국가유산청 국가유산포털 (조선왕조실록) | 한국민족문화대백과사전 (조선왕조실록) | 2026-11-21 | 검증 완료 |
-| gk-008 | 일반상식 | 11명 | IFAB (국제축구평의회) (IFAB Laws of the Game Law 3) | 대한축구협회 (KFA) (축구 경기 규칙 안내) | 2026-11-21 | 검증 완료 |
-| gk-009 | 일반상식 | CPU | 한국정보통신기술협회 (TTA) (정보통신용어사전 중앙처리장치) | NIST (미국국립표준기술원) (Computer Security Resource Center Glossary) | 2026-11-21 | 검증 완료 |
-| gk-010 | 일반상식 | WHO | World Health Organization (WHO) (About WHO) | 대한민국 보건복지부 (국제보건기구 정보) | 2026-11-21 | 검증 완료 |
+| ID | 카테고리 | 정답 | 출처 기관 1 (문서) | URL | 출처 기관 2 (문서) | URL | 확인 날짜 | 비고 |
+|---|---|---|---|---|---|---|---|---|
+| kh-001 | 한국사 | 세종 | 한국민족문화대백과사전 (훈민정음) | https://encykorea.aks.ac.kr/Article/E0065675 | 국사편찬위원회 우리역사넷 (훈민정음 반포) | https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_024_0040_0010_0010 | 2026-11-21 | 세종대왕은 1443년에 훈민정음을 창제하고 1446년에 반포하였다. |
+| kh-002 | 한국사 | 경국대전 | 한국민족문화대백과사전 (경국대전) | https://encykorea.aks.ac.kr/Article/E0002882 | 국가유산청 국가유산포털 (경국대전) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=151900&ccbaCncl=N&ccbaCpno=1121115190000 | 2026-11-21 | 경국대전은 조선의 기본 통치 규범을 담은 법전으로 성종 대에 완성되어 반포되었다. |
+| kh-003 | 한국사 | 명량해전 | 한국민족문화대백과사전 (명량대첩) | https://encykorea.aks.ac.kr/Article/E0018390 | 국가유산청 국가유산포털 (난중일기) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=007600&ccbaCncl=N&ccbaCpno=1123400760000 | 2026-11-21 | 명량해전은 1597년 9월 명량(울돌목)에서 13척의 배로 왜적 함대를 대파한 전투이다. |
+| kh-004 | 한국사 | 문무왕 | 한국민족문화대백과사전 (문무왕) | https://encykorea.aks.ac.kr/Article/E0019623 | 국사편찬위원회 우리역사넷 (기벌포 전투와 삼국 통일) | https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0020_0020_0020 | 2026-11-21 | 문무왕은 백제와 고구려를 멸망시키고 나당전쟁을 승리로 이끌어 삼국 통일을 완성하였다. |
+| kh-005 | 한국사 | 영조 | 한국민족문화대백과사전 (영조) | https://encykorea.aks.ac.kr/Article/E0037672 | 국가유산청 국가유산포털 (탕평비) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=21&ccbaAsno=003200&ccbaCncl=N&ccbaCpno=2111100320000 | 2026-11-21 | 영조는 즉위 직후 탕평의 교서를 내리고 탕평비를 건립하며 탕평책을 적극 추진하였다. |
+| kh-006 | 한국사 | 대조영 | 한국민족문화대백과사전 (대조영) | https://encykorea.aks.ac.kr/Article/E0014769 | 국사편찬위원회 우리역사넷 (발해의 건국) | https://contents.history.go.kr/front/hm/view.do?levelId=hm_030_0010&treeId=020103 | 2026-11-21 | 대조영은 고구려 멸망 후 유민을 이끌고 발해를 건국하여 남북국 시대를 열었다. |
+| kh-007 | 한국사 | 훈요 10조 | 한국민족문화대백과사전 (훈요십조) | https://encykorea.aks.ac.kr/Article/E0065799 | 국사편찬위원회 우리역사넷 (훈요 10조) | https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_012_0020_0010_0010 | 2026-11-21 | 훈요 10조는 태조 왕건이 서거 직전 박술희에게 전한 후대 왕들을 위한 유훈이다. |
+| kh-008 | 한국사 | 1919년 | 한국민족문화대백과사전 (3·1운동) | https://encykorea.aks.ac.kr/Article/E0026645 | 국가기록원 (3·1운동 관련 독립선언서류) | https://theme.archives.go.kr/next/nationalArchives/subPage/nationalArchives11.do | 2026-11-21 | 3·1 만세 운동은 1919년 3월 1일 독립선언서를 발표하며 시작되었다. |
+| kh-009 | 한국사 | 무령왕릉 | 국가유산청 국가유산포털 (무령왕릉) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=13&ccbaAsno=001300&ccbaCncl=N&ccbaCpno=2133400130000 | 한국민족문화대백과사전 (무령왕릉) | https://encykorea.aks.ac.kr/Article/E0019315 | 2026-11-21 | 무령왕릉은 묘지석이 출토되어 삼국 시대 왕릉 중 피장자가 정확히 확인된 유일한 왕릉이다. |
+| kh-010 | 한국사 | 자격루 | 한국민족문화대백과사전 (자격루) | https://encykorea.aks.ac.kr/Article/E0047863 | 국가유산청 국가유산포털 (창경궁 자격루) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=022900&ccbaCncl=N&ccbaCpno=1121102290000 | 2026-11-21 | 자격루는 1434년 세종 대에 장영실, 김빈 등이 제작한 자동 물시계이다. |
+| sc-001 | 과학 | H2O | PubChem (NIH/NLM) (Water (PubChem Compound Summary)) | https://pubchem.ncbi.nlm.nih.gov/compound/962 | USGS (Water Science School) | https://www.usgs.gov/special-topics/water-science-school | 2026-11-21 | 물은 수소(H) 2개와 산소(O) 1개로 구성되어 화학식은 H2O이다. |
+| sc-002 | 과학 | 목성 | NASA Science (Jupiter Overview) | https://science.nasa.gov/jupiter/ | 한국천문연구원 (행성들의 물리량) | https://astro.kasi.re.kr/learning/pageView/5116 | 2026-11-21 | 목성은 태양계에서 부피와 질량이 가장 큰 거대 가스 행성이다. |
+| sc-003 | 과학 | 광합성 | 한국민족문화대백과사전 (광합성) | https://encykorea.aks.ac.kr/Article/E0005232 | Encyclopaedia Britannica (Photosynthesis) | https://www.britannica.com/science/photosynthesis | 2026-11-21 | 광합성은 엽록체에서 빛에너지를 이용해 이산화탄소와 물을 포도당과 산소로 전환하는 과정이다. |
+| sc-004 | 과학 | 전자 | 한국물리학회 (전자 특성) | https://webzine.kps.or.kr/?idx=16865&p=5_view | NIST (Atomic Spectra Database) | https://physics.nist.gov/cgi-bin/ASD/energy1.pl | 2026-11-21 | 전자는 음전하(-1e)를 가진 기본 입자로 원자핵 주위 궤도에 분포한다. |
+| sc-005 | 과학 | 0℃ | 한국표준과학연구원 (온도 단위의 탄생에서 재정의까지) | https://www.kriss.re.kr/gallery.es?act=view&b_list=12&bid=0002&keyField=&list_no=2977&mid=a10106030000&nPage=1&orderby=&vlist_no_npage=2 | NIST (SI units: temperature) | https://www.nist.gov/pml/owm/si-units-temperature | 2026-11-21 | 1기압 조건에서 순수한 물의 빙점(어는점)은 섭씨 0도이다. |
+| sc-006 | 과학 | 질소 | NASA (Facts About Earth) | https://science.nasa.gov/earth/facts/ | Korea Meteorological Administration (Atmospheric composition) | https://www.kma.go.kr/down/e-learning/middle/middle_02_1.pdf | 2026-11-21 | 지구 대기는 부피비로 질소 약 78%, 산소 약 21%, 아르곤 약 0.93% 등으로 구성된다. |
+| sc-007 | 과학 | 아이작 뉴턴 | American Physical Society (Sir Isaac Newton’s Principia) | https://www.aps.org/apsnews/2000/07/isaac-newton-principia | The Royal Society (Isaac Newton) | https://makingscience.royalsociety.org/people/na8414 | 2026-11-21 | 아이작 뉴턴은 1687년 『프린키피아』에서 만유인력의 법칙과 운동 방정식을 정립하였다. |
+| sc-008 | 과학 | 심장 | Encyclopaedia Britannica (Heart) | https://www.britannica.com/science/heart | National Heart, Lung, and Blood Institute (NIH) (How the Heart Works: The Heart) | https://www.nhlbi.nih.gov/health/heart | 2026-11-21 | 심장은 근육질의 펌프 기관으로 온몸에 산소와 영양분을 실은 혈액을 공급한다. |
+| sc-009 | 과학 | 진공 | NASA (Sound waves in the vacuum of space) | https://science.nasa.gov/ems/02_anatomy/ | Encyclopaedia Britannica (Sound) | https://www.britannica.com/science/sound-physics | 2026-11-21 | 소리는 매질의 진동으로 전파되므로 물질이 전혀 없는 진공 상태에서는 전파되지 않는다. |
+| sc-010 | 과학 | DNA | NHGRI (Deoxyribonucleic Acid (DNA)) | https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA?id=48 | Encyclopaedia Britannica (DNA) | https://www.britannica.com/science/DNA | 2026-11-21 | DNA(디옥시리보핵산)는 생물의 유전 정보를 이중 나선 구조로 저장하는 고분자 물질이다. |
+| ge-001 | 지리 | 한라산 | 국가유산청 국가유산포털 (한라산천연보호구역) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=018200&ccbaCncl=N&ccbaCpno=1165001820000 | 한국민족문화대백과사전 (한라산) | https://encykorea.aks.ac.kr/Article/E0061563 | 2026-11-21 | 제주도 한라산은 해발 1,947m로 남한에서 가장 높은 산이자 화산섬의 중심축이다. |
+| ge-002 | 지리 | 태평양 | NOAA Ocean Exploration (How big is the Pacific Ocean?) | https://oceanexplorer.noaa.gov/ocean-fact/pacific-size/ | National Geospatial-Intelligence Agency (Pub. 120: Pacific Ocean) | https://msi.nga.mil/api/publications/download?key=16694492%2FSFH00000%2FPub120bk.pdf&type=view | 2026-11-21 | 태평양은 면적이 약 1억 6천만 ㎢에 달하여 지구상의 모든 대양 중 가장 넓다. |
+| ge-003 | 지리 | 러시아 | Encyclopaedia Britannica (Russia) | https://www.britannica.com/place/Russia | CIA (Russia) | https://www.cia.gov/the-world-factbook/countries/russia/ | 2026-11-21 | 러시아는 국토 면적이 약 1,709만 ㎢로 전 세계에서 영토가 가장 넓은 국가이다. |
+| ge-004 | 지리 | 나일강 | NASA Earth Observatory (The Great Bend of the Nile, Day and Night) | https://science.nasa.gov/earth/earth-observatory/the-great-bend-of-the-nile-day-and-night/ | 한국민족문화대백과사전(한국학중앙연구원) (Egypt) | https://encykorea.aks.ac.kr/Article/E0046148 | 2026-11-21 | 나일강은 아프리카 동북부를 남쪽에서 북쪽으로 흘러 지중해로 유입되는 강이다. |
+| ge-005 | 지리 | 캔버라 | Encyclopaedia Britannica (Canberra) | https://www.britannica.com/place/Canberra | Australian Bureau of Statistics (Australian Capital Territory) | https://www.abs.gov.au/statistics/people/population/regional-population/latest-release | 2026-11-21 | 오스트레일리아의 수도는 캔버라로, 시드니와 멜버른 간의 절충안으로 건설된 계획도시이다. |
+| ge-006 | 지리 | 안데스산맥 | NASA Earth Observatory (Looking Down on the Andes) | https://science.nasa.gov/earth/earth-observatory/looking-down-on-the-andes-151670/ | U.S. Geological Survey (Peru - Intro) | https://pubs.usgs.gov/pp/p1386i/peru/intro.html | 2026-11-21 | 안데스산맥은 남아메리카 서부를 따라 남북으로 길게 뻗은 세계에서 가장 긴 육상 산맥이다. |
+| ge-007 | 지리 | 우랄산맥 | NASA Earth Observatory (The Ural Mountains) | https://science.nasa.gov/earth/earth-observatory/the-ural-mountains-87198/ | 국토지리정보원 대한민국 국가지도집 (대한민국 국가지도집: 우랄산맥) | https://nationalatlas.ngii.go.kr/pages/page_1200.php | 2026-11-21 | 우랄산맥은 북극해 방면에서 카자흐스탄 북부까지 뻗어 유럽과 아시아를 구분하는 경계가 된다. |
+| ge-008 | 지리 | 사하라사막 | NASA (Dust and Clouds Dance Over the Sahara) | https://science.nasa.gov/earth/earth-observatory/dust-and-clouds-dance-over-the-sahara-84400/ | Encyclopaedia Britannica (Sahara) | https://www.britannica.com/place/Sahara-desert-Africa | 2026-11-21 | 사하라사막은 면적이 약 900만 ㎢에 달하는 아프리카 북부의 세계 최대 온난 사막이다. |
+| ge-009 | 지리 | 독도 | 국가유산청 국가유산포털 (독도 천연보호구역) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=033600&ccbaCncl=N&ccbaCpno=1164703360000 | 한국민족문화대백과사전 (독도) | https://encykorea.aks.ac.kr/Article/E0015953 | 2026-11-21 | 독도는 대한민국 가장 동쪽에 위치한 섬으로 천연기념물(천연보호구역)로 지정되어 있다. |
+| ge-010 | 지리 | 히말라야산맥 | NASA Science (The Himalayas) | https://science.nasa.gov/resource/the-himalayas/ | 국토지리정보원 대한민국 국가지도집 (대한민국 국가지도집: 히말라야산맥) | https://nationalatlas.ngii.go.kr/pages/page_1200.php | 2026-11-21 | 히말라야산맥은 인도판과 유라시아판의 충돌로 형성된 거대 산맥으로 에베레스트산을 품고 있다. |
+| gk-001 | 일반상식 | 5개 | International Olympic Committee (Olympic rings) | https://olympics.com/ioc/olympic-rings | Korean Sport & Olympic Committee (Olympic Properties: Olympic Rings) | https://www.sports.or.kr/sports/cmmn/file/fileDown.do?atchFileId=9498ff4d8ded49b39d42bc2399e9db56&fileSn=3&menuNo=200024 | 2026-11-21 | 올림픽 오륜기는 세계 5대륙의 화합을 상징하는 5개의 고리로 되어 있다. |
+| gk-002 | 일반상식 | 한국은행 | Bank of Korea (Bank of Korea banknotes and coins) | https://www.bok.or.kr/eng/main/contents.do?menuNo=400189 | Ministry of Government Legislation (Bank of Korea Act) | https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%EB%B2%95 | 2026-11-21 | 한국은행은 대한민국 중앙은행으로서 화폐(은행권 및 주화)의 발행 권한을 독점적으로 가진다. |
+| gk-003 | 일반상식 | 국회 | 법제처 국가법령정보센터 (대한민국 헌법 제40조) | https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95/%EC%A0%9C40%EC%A1%B0 | 대한민국 국회 (국회의 권한) | https://www.assembly.go.kr/portal/main/contents.do?menuNo=600004 | 2026-11-21 | 대한민국 헌법 제40조는 '입법권은 국회에 속한다'라고 규정하고 있다. |
+| gk-004 | 일반상식 | 지구의 날 | U.S. Environmental Protection Agency (Earth Day) | https://www.epa.gov/earthday | United Nations (Stories from the UN Archive: UN proclaims world’s first Earth Day) | https://www.un.org/en/node/216802 | 2026-11-21 | 지구의 날은 1970년 4월 22일 처음 시작된 이후 전 세계적인 민간 환경 기념일로 정착되었다. |
+| gk-005 | 일반상식 | 뉴욕 | United Nations (Visitors Services New York) | https://www.un.org/en/visit | UN Dag Hammarskjold Library (What is the address of the United Nations Headquarters?) | https://ask.un.org/faq/14362 | 2026-11-21 | 국제연합(UN) 본부는 미국 뉴욕시 맨해튼 이스트강 변에 위치해 있다. |
+| gk-006 | 일반상식 | 다이너마이트 | The Nobel Prize (Alfred Nobel) | https://www.nobelprize.org/alfred-nobel/ | Encyclopaedia Britannica (Dynamite) | https://www.britannica.com/technology/dynamite | 2026-11-21 | 알프레드 노벨은 1867년 규조토에 니트로글리세린을 흡수시켜 안전하게 다룰 수 있는 다이너마이트를 발명하였다. |
+| gk-007 | 일반상식 | 조선왕조실록 | 국가유산청 국가유산포털 (조선왕조실록) | https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=015100&ccbaCncl=N&ccbaCpno=1121101510000 | 한국민족문화대백과사전 (조선왕조실록) | https://encykorea.aks.ac.kr/Article/E0052163 | 2026-11-21 | 조선왕조실록은 조선 왕조의 역사를 편년체로 기록한 방대한 실록으로 1997년 세계기록유산에 등재되었다. |
+| gk-008 | 일반상식 | 11명 | IFAB (Law 3 - The Players) | https://www.theifab.com/laws/2025-26/the-players/ | 대한축구협회 (축구 경기 규칙) | https://www.kfa.or.kr/layer_popup/popup_live.php?act=rule | 2026-11-21 | 정식 축구 경기는 골키퍼 1명을 포함하여 양 팀 각 11명씩의 선수로 진행된다. |
+| gk-009 | 일반상식 | CPU | Encyclopaedia Britannica (CPU) | https://www.britannica.com/technology/central-processing-unit | NIST (Central processing unit) | https://csrc.nist.gov/glossary/term/central_processing_unit | 2026-11-21 | CPU(Central Processing Unit, 중앙처리장치)는 컴퓨터의 두뇌 역할을 하는 기본 연산 제어 장치이다. |
+| gk-010 | 일반상식 | WHO | WHO (About WHO) | https://www.who.int/about | Encyclopaedia Britannica (WHO) | https://www.britannica.com/topic/World-Health-Organization | 2026-11-21 | 세계보건기구(World Health Organization)의 공식 영문 약칭은 WHO이다. |

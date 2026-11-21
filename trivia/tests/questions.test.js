@@ -61,6 +61,18 @@ test('questions.json validation', async (t) => {
     }
   });
 
+  await t.test('text fields contain no question-mark corruption or replacement characters', () => {
+    for (const q of questions) {
+      const strings = [q.question, ...q.choices, q.explanation];
+      for (const src of q.sources) strings.push(src.title, src.publisher);
+      for (const value of strings) {
+        assert.ok(!/\?{3,}/.test(value), `Corrupted ??? text in id ${q.id}: ${value}`);
+        assert.ok(!value.includes('\uFFFD'), `Replacement character in id ${q.id}: ${value}`);
+      }
+      assert.match(q.question, /[가-힣]/, `Question must contain Korean text for id ${q.id}`);
+    }
+  });
+
   await t.test('choices format and validation', () => {
     for (const q of questions) {
       assert.ok(Array.isArray(q.choices), `choices must be array for id ${q.id}`);
@@ -102,6 +114,10 @@ test('questions.json validation', async (t) => {
         assert.ok(typeof src.title === 'string' && src.title.trim().length > 0, `source title required for id ${q.id}`);
         assert.ok(typeof src.publisher === 'string' && src.publisher.trim().length > 0, `source publisher required for id ${q.id}`);
         assert.ok(typeof src.url === 'string' && src.url.startsWith('https://'), `source url must start with https:// for id ${q.id}`);
+        let parsedUrl;
+        assert.doesNotThrow(() => { parsedUrl = new URL(src.url); }, `source URL must be valid for id ${q.id}`);
+        assert.ok(!(parsedUrl.pathname === '/' || parsedUrl.pathname === '') || parsedUrl.search.length > 0,
+          `source URL must point to an item page, not a homepage, for id ${q.id}: ${src.url}`);
         publishers.add(src.publisher.trim());
       }
 
@@ -114,6 +130,11 @@ test('questions.json validation', async (t) => {
     for (const q of questions) {
       assert.ok(typeof q.verifiedAt === 'string', `verifiedAt must be string for id ${q.id}`);
       assert.ok(dateRegex.test(q.verifiedAt), `verifiedAt must match YYYY-MM-DD for id ${q.id}`);
+      const [year, month, day] = q.verifiedAt.split('-').map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      assert.equal(date.getUTCFullYear(), year, `verifiedAt year is invalid for id ${q.id}`);
+      assert.equal(date.getUTCMonth() + 1, month, `verifiedAt month is invalid for id ${q.id}`);
+      assert.equal(date.getUTCDate(), day, `verifiedAt day is invalid for id ${q.id}`);
     }
   });
 });

@@ -148,9 +148,9 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0014769"
       },
       {
-        "title": "발해사",
-        "publisher": "동북아역사재단",
-        "url": "https://www.nahf.or.kr/"
+        "title": "발해의 건국",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_030_0010&treeId=020103"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -200,9 +200,9 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0026645"
       },
       {
-        "title": "3·1독립선언서",
+        "title": "3·1운동 관련 독립선언서류",
         "publisher": "국가기록원",
-        "url": "https://www.archives.go.kr/"
+        "url": "https://theme.archives.go.kr/next/nationalArchives/subPage/nationalArchives11.do"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -273,13 +273,13 @@
     "explanation": "물은 수소(H) 2개와 산소(O) 1개로 구성되어 화학식은 H2O이다.",
     "sources": [
       {
-        "title": "Water Molecule",
+        "title": "Water (PubChem Compound Summary)",
         "publisher": "PubChem (NIH/NLM)",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/"
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/962"
       },
       {
         "title": "Water Science School",
-        "publisher": "USGS (미국지질조사국)",
+        "publisher": "USGS",
         "url": "https://www.usgs.gov/special-topics/water-science-school"
       }
     ],
@@ -304,9 +304,9 @@
         "url": "https://science.nasa.gov/jupiter/"
       },
       {
-        "title": "행성 정보 목성",
+        "title": "행성들의 물리량",
         "publisher": "한국천문연구원",
-        "url": "https://www.kasi.re.kr/"
+        "url": "https://astro.kasi.re.kr/learning/pageView/5116"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -330,9 +330,9 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0005232"
       },
       {
-        "title": "광합성 기초",
-        "publisher": "사이언스올",
-        "url": "https://www.scienceall.com/"
+        "title": "Photosynthesis",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/science/photosynthesis"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -351,14 +351,14 @@
     "explanation": "전자는 음전하(-1e)를 가진 기본 입자로 원자핵 주위 궤도에 분포한다.",
     "sources": [
       {
-        "title": "물리학백과 전자",
+        "title": "전자 특성",
         "publisher": "한국물리학회",
-        "url": "https://www.kps.or.kr/"
+        "url": "https://webzine.kps.or.kr/?idx=16865&p=5_view"
       },
       {
-        "title": "물질과 원자 구조",
-        "publisher": "국립중앙과학관",
-        "url": "https://www.science.go.kr/"
+        "title": "Atomic Spectra Database",
+        "publisher": "NIST",
+        "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -377,14 +377,14 @@
     "explanation": "1기압 조건에서 순수한 물의 빙점(어는점)은 섭씨 0도이다.",
     "sources": [
       {
-        "title": "온도 표준",
+        "title": "온도 단위의 탄생에서 재정의까지",
         "publisher": "한국표준과학연구원",
-        "url": "https://www.kriss.re.kr/"
+        "url": "https://www.kriss.re.kr/gallery.es?act=view&b_list=12&bid=0002&keyField=&list_no=2977&mid=a10106030000&nPage=1&orderby=&vlist_no_npage=2"
       },
       {
-        "title": "SI Base Units",
-        "publisher": "NIST (미국국립표준기술원)",
-        "url": "https://www.nist.gov/"
+        "title": "SI units: temperature",
+        "publisher": "NIST",
+        "url": "https://www.nist.gov/pml/owm/si-units-temperature"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -403,14 +403,14 @@
     "explanation": "지구 대기는 부피비로 질소 약 78%, 산소 약 21%, 아르곤 약 0.93% 등으로 구성된다.",
     "sources": [
       {
-        "title": "대기 조성과 기후",
-        "publisher": "기상청",
-        "url": "https://www.kma.go.kr/"
+        "title": "Facts About Earth",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/earth/facts/"
       },
       {
-        "title": "Earth Atmosphere",
-        "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "title": "Atmospheric composition",
+        "publisher": "Korea Meteorological Administration",
+        "url": "https://www.kma.go.kr/down/e-learning/middle/middle_02_1.pdf"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -429,14 +429,14 @@
     "explanation": "아이작 뉴턴은 1687년 『프린키피아』에서 만유인력의 법칙과 운동 방정식을 정립하였다.",
     "sources": [
       {
-        "title": "Isaac Newton Archive",
-        "publisher": "영국 왕립학회 (The Royal Society)",
-        "url": "https://royalsociety.org/"
+        "title": "Sir Isaac Newton’s Principia",
+        "publisher": "American Physical Society",
+        "url": "https://www.aps.org/apsnews/2000/07/isaac-newton-principia"
       },
       {
-        "title": "뉴턴의 운동과 중력 법칙",
-        "publisher": "국립중앙과학관",
-        "url": "https://www.science.go.kr/"
+        "title": "Isaac Newton",
+        "publisher": "The Royal Society",
+        "url": "https://makingscience.royalsociety.org/people/na8414"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -455,14 +455,14 @@
     "explanation": "심장은 근육질의 펌프 기관으로 온몸에 산소와 영양분을 실은 혈액을 공급한다.",
     "sources": [
       {
-        "title": "심혈관 건강 정보",
-        "publisher": "국립보건연구원",
-        "url": "https://nih.go.kr/"
+        "title": "Heart",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/science/heart"
       },
       {
-        "title": "심장의 구조와 기능",
-        "publisher": "서울대학교병원 의학정보",
-        "url": "https://www.snuh.org/"
+        "title": "How the Heart Works: The Heart",
+        "publisher": "National Heart, Lung, and Blood Institute (NIH)",
+        "url": "https://www.nhlbi.nih.gov/health/heart"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -481,14 +481,14 @@
     "explanation": "소리는 매질의 진동으로 전파되므로 물질이 전혀 없는 진공 상태에서는 전파되지 않는다.",
     "sources": [
       {
-        "title": "음파와 파동",
-        "publisher": "한국물리학회",
-        "url": "https://www.kps.or.kr/"
+        "title": "Sound waves in the vacuum of space",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/ems/02_anatomy/"
       },
       {
-        "title": "Sound in Space",
-        "publisher": "NASA Science",
-        "url": "https://science.nasa.gov/"
+        "title": "Sound",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/science/sound-physics"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -508,13 +508,13 @@
     "sources": [
       {
         "title": "Deoxyribonucleic Acid (DNA)",
-        "publisher": "NHGRI (미국국립인간유전체연구소)",
-        "url": "https://www.genome.gov/"
+        "publisher": "NHGRI",
+        "url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA?id=48"
       },
       {
-        "title": "유전체 정보",
-        "publisher": "질병관리청",
-        "url": "https://www.kdca.go.kr/"
+        "title": "DNA",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/science/DNA"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -538,9 +538,9 @@
         "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=018200&ccbaCncl=N&ccbaCpno=1165001820000"
       },
       {
-        "title": "한라산국립공원",
-        "publisher": "국립공원공단",
-        "url": "https://www.knps.or.kr/"
+        "title": "한라산",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061563"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -559,14 +559,14 @@
     "explanation": "태평양은 면적이 약 1억 6천만 ㎢에 달하여 지구상의 모든 대양 중 가장 넓다.",
     "sources": [
       {
-        "title": "Pacific Ocean Science",
-        "publisher": "NOAA (미국해양대기청)",
-        "url": "https://oceanservice.noaa.gov/"
+        "title": "How big is the Pacific Ocean?",
+        "publisher": "NOAA Ocean Exploration",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/pacific-size/"
       },
       {
-        "title": "해양정보서비스 태평양",
-        "publisher": "국립해양조사원",
-        "url": "https://www.khoa.go.kr/"
+        "title": "Pub. 120: Pacific Ocean",
+        "publisher": "National Geospatial-Intelligence Agency",
+        "url": "https://msi.nga.mil/api/publications/download?key=16694492%2FSFH00000%2FPub120bk.pdf&type=view"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -585,14 +585,14 @@
     "explanation": "러시아는 국토 면적이 약 1,709만 ㎢로 전 세계에서 영토가 가장 넓은 국가이다.",
     "sources": [
       {
-        "title": "러시아 국가정보",
-        "publisher": "국가통계포털",
-        "url": "https://kosis.kr/"
+        "title": "Russia",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Russia"
       },
       {
-        "title": "The World Factbook",
+        "title": "Russia",
         "publisher": "CIA",
-        "url": "https://www.cia.gov/the-world-factbook/"
+        "url": "https://www.cia.gov/the-world-factbook/countries/russia/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -600,7 +600,7 @@
   {
     "id": "ge-004",
     "category": "지리",
-    "question": "아프리카 대륙 동북부를 관류하여 지중해로 흘러드는 세계 최장급 하천은?",
+    "question": "아프리카 북동부를 흐르며 지중해로 흘러드는 세계에서 가장 긴 강은?",
     "choices": [
       "아마존강",
       "양쯔강",
@@ -608,17 +608,17 @@
       "나일강"
     ],
     "answer": 3,
-    "explanation": "나일강은 총길이 약 6,650km로 아프리카 동북부를 흘러 지중해로 유입된다.",
+    "explanation": "나일강은 아프리카 동북부를 남쪽에서 북쪽으로 흘러 지중해로 유입되는 강이다.",
     "sources": [
       {
-        "title": "Nile River Basin",
+        "title": "The Great Bend of the Nile, Day and Night",
         "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-great-bend-of-the-nile-day-and-night/"
       },
       {
-        "title": "세계유산 나일강 유역",
-        "publisher": "유네스코한국위원회",
-        "url": "https://heritage.unesco.or.kr/"
+        "title": "Egypt",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0046148"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -637,14 +637,14 @@
     "explanation": "오스트레일리아의 수도는 캔버라로, 시드니와 멜버른 간의 절충안으로 건설된 계획도시이다.",
     "sources": [
       {
-        "title": "호주 연방정부 개관",
-        "publisher": "Australian Government",
-        "url": "https://www.australia.gov.au/"
+        "title": "Canberra",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Canberra"
       },
       {
-        "title": "호주 국가 기본정보",
-        "publisher": "대한민국 정책브리핑",
-        "url": "https://www.korea.kr/"
+        "title": "Australian Capital Territory",
+        "publisher": "Australian Bureau of Statistics",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/latest-release"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -663,14 +663,14 @@
     "explanation": "안데스산맥은 남아메리카 서부를 따라 남북으로 길게 뻗은 세계에서 가장 긴 육상 산맥이다.",
     "sources": [
       {
-        "title": "Andes Mountain Geology",
-        "publisher": "USGS (미국지질조사국)",
-        "url": "https://www.usgs.gov/"
+        "title": "Looking Down on the Andes",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/looking-down-on-the-andes-151670/"
       },
       {
-        "title": "Andes Range Earth View",
-        "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "title": "Peru - Intro",
+        "publisher": "U.S. Geological Survey",
+        "url": "https://pubs.usgs.gov/pp/p1386i/peru/intro.html"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -689,14 +689,14 @@
     "explanation": "우랄산맥은 북극해 방면에서 카자흐스탄 북부까지 뻗어 유럽과 아시아를 구분하는 경계가 된다.",
     "sources": [
       {
-        "title": "Ural Mountains Features",
+        "title": "The Ural Mountains",
         "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-ural-mountains-87198/"
       },
       {
-        "title": "세계지리지명 우랄산맥",
-        "publisher": "국토지리정보원",
-        "url": "https://www.ngii.go.kr/"
+        "title": "대한민국 국가지도집: 우랄산맥",
+        "publisher": "국토지리정보원 대한민국 국가지도집",
+        "url": "https://nationalatlas.ngii.go.kr/pages/page_1200.php"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -715,14 +715,14 @@
     "explanation": "사하라사막은 면적이 약 900만 ㎢에 달하는 아프리카 북부의 세계 최대 온난 사막이다.",
     "sources": [
       {
-        "title": "Sahara Dust Dynamics",
-        "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "title": "Dust and Clouds Dance Over the Sahara",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/earth/earth-observatory/dust-and-clouds-dance-over-the-sahara-84400/"
       },
       {
-        "title": "사막화와 기상현상",
-        "publisher": "기상청",
-        "url": "https://www.kma.go.kr/"
+        "title": "Sahara",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Sahara-desert-Africa"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -746,9 +746,9 @@
         "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=033600&ccbaCncl=N&ccbaCpno=1164703360000"
       },
       {
-        "title": "우리 영토 독도",
-        "publisher": "대한민국 정책브리핑",
-        "url": "https://www.korea.kr/"
+        "title": "독도",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015953"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -767,14 +767,14 @@
     "explanation": "히말라야산맥은 인도판과 유라시아판의 충돌로 형성된 거대 산맥으로 에베레스트산을 품고 있다.",
     "sources": [
       {
-        "title": "Mount Everest Topography",
-        "publisher": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/"
+        "title": "The Himalayas",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/resource/the-himalayas/"
       },
       {
-        "title": "세계지리지명 히말라야",
-        "publisher": "국토지리정보원",
-        "url": "https://www.ngii.go.kr/"
+        "title": "대한민국 국가지도집: 히말라야산맥",
+        "publisher": "국토지리정보원 대한민국 국가지도집",
+        "url": "https://nationalatlas.ngii.go.kr/pages/page_1200.php"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -793,14 +793,14 @@
     "explanation": "올림픽 오륜기는 세계 5대륙의 화합을 상징하는 5개의 고리로 되어 있다.",
     "sources": [
       {
-        "title": "올림픽 헌장과 오륜",
-        "publisher": "대한체육회",
-        "url": "https://www.sports.or.kr/"
+        "title": "Olympic rings",
+        "publisher": "International Olympic Committee",
+        "url": "https://olympics.com/ioc/olympic-rings"
       },
       {
-        "title": "표준국어대사전 오륜기",
-        "publisher": "국립국어원",
-        "url": "https://stdict.korean.go.kr/"
+        "title": "Olympic Properties: Olympic Rings",
+        "publisher": "Korean Sport & Olympic Committee",
+        "url": "https://www.sports.or.kr/sports/cmmn/file/fileDown.do?atchFileId=9498ff4d8ded49b39d42bc2399e9db56&fileSn=3&menuNo=200024"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -819,14 +819,14 @@
     "explanation": "한국은행은 대한민국 중앙은행으로서 화폐(은행권 및 주화)의 발행 권한을 독점적으로 가진다.",
     "sources": [
       {
-        "title": "화폐발행 및 중앙은행의 기능",
-        "publisher": "한국은행",
-        "url": "https://www.bok.or.kr/"
+        "title": "Bank of Korea banknotes and coins",
+        "publisher": "Bank of Korea",
+        "url": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400189"
       },
       {
-        "title": "한국은행법",
-        "publisher": "법제처 국가법령정보센터",
-        "url": "https://www.law.go.kr/"
+        "title": "Bank of Korea Act",
+        "publisher": "Ministry of Government Legislation",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%EB%B2%95"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -845,14 +845,14 @@
     "explanation": "대한민국 헌법 제40조는 '입법권은 국회에 속한다'라고 규정하고 있다.",
     "sources": [
       {
-        "title": "대한민국 헌법",
+        "title": "대한민국 헌법 제40조",
         "publisher": "법제처 국가법령정보센터",
-        "url": "https://www.law.go.kr/"
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95/%EC%A0%9C40%EC%A1%B0"
       },
       {
-        "title": "국회의 권한과 입법 절차",
+        "title": "국회의 권한",
         "publisher": "대한민국 국회",
-        "url": "https://www.assembly.go.kr/"
+        "url": "https://www.assembly.go.kr/portal/main/contents.do?menuNo=600004"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -871,14 +871,14 @@
     "explanation": "지구의 날은 1970년 4월 22일 처음 시작된 이후 전 세계적인 민간 환경 기념일로 정착되었다.",
     "sources": [
       {
-        "title": "Earth Day Information",
-        "publisher": "EPA (미국환경보호청)",
-        "url": "https://www.epa.gov/"
+        "title": "Earth Day",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/earthday"
       },
       {
-        "title": "지구의 날 환경 캠페인",
-        "publisher": "한국환경공단",
-        "url": "https://www.keco.or.kr/"
+        "title": "Stories from the UN Archive: UN proclaims world’s first Earth Day",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/node/216802"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -897,14 +897,14 @@
     "explanation": "국제연합(UN) 본부는 미국 뉴욕시 맨해튼 이스트강 변에 위치해 있다.",
     "sources": [
       {
-        "title": "UN Headquarters Visit",
+        "title": "Visitors Services New York",
         "publisher": "United Nations",
-        "url": "https://www.un.org/"
+        "url": "https://www.un.org/en/visit"
       },
       {
-        "title": "국제기구 UN 소개",
-        "publisher": "대한민국 정책브리핑",
-        "url": "https://www.korea.kr/"
+        "title": "What is the address of the United Nations Headquarters?",
+        "publisher": "UN Dag Hammarskjold Library",
+        "url": "https://ask.un.org/faq/14362"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -923,14 +923,14 @@
     "explanation": "알프레드 노벨은 1867년 규조토에 니트로글리세린을 흡수시켜 안전하게 다룰 수 있는 다이너마이트를 발명하였다.",
     "sources": [
       {
-        "title": "Alfred Nobel Life and Inventions",
+        "title": "Alfred Nobel",
         "publisher": "The Nobel Prize",
-        "url": "https://www.nobelprize.org/"
+        "url": "https://www.nobelprize.org/alfred-nobel/"
       },
       {
-        "title": "노벨과 발명의 역사",
-        "publisher": "국립중앙과학관",
-        "url": "https://www.science.go.kr/"
+        "title": "Dynamite",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/technology/dynamite"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -975,14 +975,14 @@
     "explanation": "정식 축구 경기는 골키퍼 1명을 포함하여 양 팀 각 11명씩의 선수로 진행된다.",
     "sources": [
       {
-        "title": "IFAB Laws of the Game Law 3",
-        "publisher": "IFAB (국제축구평의회)",
-        "url": "https://www.theifab.com/"
+        "title": "Law 3 - The Players",
+        "publisher": "IFAB",
+        "url": "https://www.theifab.com/laws/2025-26/the-players/"
       },
       {
-        "title": "축구 경기 규칙 안내",
-        "publisher": "대한축구협회 (KFA)",
-        "url": "https://www.kfa.or.kr/"
+        "title": "축구 경기 규칙",
+        "publisher": "대한축구협회",
+        "url": "https://www.kfa.or.kr/layer_popup/popup_live.php?act=rule"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -1001,14 +1001,14 @@
     "explanation": "CPU(Central Processing Unit, 중앙처리장치)는 컴퓨터의 두뇌 역할을 하는 기본 연산 제어 장치이다.",
     "sources": [
       {
-        "title": "정보통신용어사전 중앙처리장치",
-        "publisher": "한국정보통신기술협회 (TTA)",
-        "url": "https://terms.tta.or.kr/"
+        "title": "CPU",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/technology/central-processing-unit"
       },
       {
-        "title": "Computer Security Resource Center Glossary",
-        "publisher": "NIST (미국국립표준기술원)",
-        "url": "https://csrc.nist.gov/"
+        "title": "Central processing unit",
+        "publisher": "NIST",
+        "url": "https://csrc.nist.gov/glossary/term/central_processing_unit"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -1028,13 +1028,13 @@
     "sources": [
       {
         "title": "About WHO",
-        "publisher": "World Health Organization (WHO)",
-        "url": "https://www.who.int/"
+        "publisher": "WHO",
+        "url": "https://www.who.int/about"
       },
       {
-        "title": "국제보건기구 정보",
-        "publisher": "대한민국 보건복지부",
-        "url": "https://www.mohw.go.kr/"
+        "title": "WHO",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/World-Health-Organization"
       }
     ],
     "verifiedAt": "2026-11-21"
