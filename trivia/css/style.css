@@ -16,6 +16,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .intro-detail { margin: 0 0 27px; font-size: .92rem; }
 .intro-copy, .intro-detail { text-wrap: pretty; text-wrap: balance; }
 .enter-button { min-height: 58px; font-size: 1.08rem; }
+.intro-actions { display: grid; gap: 12px; }
+.intro-actions > * { word-break: keep-all; }
+.intro-admin-link { display: flex; align-items: center; justify-content: center; min-height: 50px; text-decoration: none; }
 .load-error:empty { display: none; }
 .eyebrow { color: #6379d8; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 h1 { margin: 6px 0 12px; font-size: clamp(1.8rem, 7vw, 2.65rem); line-height: 1.25; letter-spacing: -.04em; }
