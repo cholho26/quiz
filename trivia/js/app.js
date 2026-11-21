@@ -3,6 +3,7 @@ import { createTimer } from './timer.js';
 import { MODES, getModeRecords, loadRecords, saveRecord } from './leaderboard.js';
 
 const $ = (selector) => document.querySelector(selector);
+const introScreen = $('#intro-screen');
 const startScreen = $('#start-screen');
 const quizScreen = $('#quiz-screen');
 const summaryScreen = $('#summary-screen');
@@ -31,7 +32,12 @@ async function loadQuestions() {
 
 function setScreen(screen) {
   if (screen !== quizScreen) timer?.pause();
-  for (const item of [startScreen, quizScreen, summaryScreen, leaderboardScreen]) item.hidden = item !== screen;
+  for (const item of [introScreen, startScreen, quizScreen, summaryScreen, leaderboardScreen]) item.hidden = item !== screen;
+}
+
+function enterGame() {
+  setScreen(startScreen);
+  nicknameInput.focus({ preventScroll: true });
 }
 
 function updateTimer(seconds) {
@@ -242,6 +248,7 @@ $('#replay-button').addEventListener('click', () => { nicknameInput.value = nick
 $('#summary-leaderboard-button').addEventListener('click', () => renderLeaderboard(mode));
 $('#start-leaderboard-button').addEventListener('click', () => renderLeaderboard('한국사'));
 $('#leaderboard-home-button').addEventListener('click', () => setScreen(startScreen));
+$('#enter-button').addEventListener('click', enterGame);
 $('#leaderboard-tabs').addEventListener('keydown', (event) => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   const tabs = [...$('#leaderboard-tabs').querySelectorAll('[role="tab"]')];
@@ -264,6 +271,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 loadQuestions().catch((error) => {
+  $('#intro-error').textContent = error.message;
   $('#name-error').textContent = error.message;
   document.querySelectorAll('[data-category]').forEach((button) => { button.disabled = true; });
 });

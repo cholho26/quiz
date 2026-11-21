@@ -10,7 +10,23 @@
 </head>
 <body>
   <main class="shell">
-    <section id="start-screen" class="card" aria-labelledby="title">
+    <section id="intro-screen" class="card intro-card" aria-labelledby="intro-title">
+      <p class="eyebrow">가볍게 즐기는 퀴즈</p>
+      <div class="intro-art" aria-hidden="true">
+        <svg viewBox="0 0 180 150" focusable="false">
+          <path d="M35 111h110M45 111V74l45-31 45 31v37M58 78h64M68 111V88h44v23M79 68h22" />
+          <circle cx="90" cy="22" r="8" />
+          <path d="M90 5v7m0 20v7M73 22h7m20 0h7M78 10l5 5m14 14 5 5m0-24-5 5M83 29l-5 5" />
+        </svg>
+      </div>
+      <h1 id="intro-title">상식 한 판</h1>
+      <p class="intro intro-copy">한국사·과학·지리·일반상식, 네 분야의 4지선다 퀴즈에 도전해 보세요.</p>
+      <p class="intro intro-detail">문제마다 30초! 빠르게 맞힐수록 보너스 점수가 커져요.</p>
+      <p id="intro-error" class="error load-error" role="status" aria-live="polite"></p>
+      <button id="enter-button" class="primary full enter-button" type="button">입장하기</button>
+    </section>
+
+    <section id="start-screen" class="card" hidden aria-labelledby="title">
       <p class="eyebrow">가볍게 즐기는 퀴즈</p>
       <h1 id="title">상식 한 판</h1>
       <p class="intro">4지선다 · 문제당 30초 · 정답 10점 + 남은 초 보너스</p>
@@ -20,12 +36,12 @@
         <p id="name-error" class="error" aria-live="polite"></p>
         <h2>어떤 퀴즈를 풀까요?</h2>
         <div class="category-grid">
-          <button type="button" data-category="한국사">한국사</button>
-          <button type="button" data-category="과학">과학</button>
-          <button type="button" data-category="지리">지리</button>
-          <button type="button" data-category="일반상식">일반상식</button>
+          <button class="category-button" type="button" data-category="한국사"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7H3Zm2 1v7m4-7v7m6-7v7m4-7v7M3 20h18" /></svg><span>한국사</span></button>
+          <button class="category-button" type="button" data-category="과학"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8" /><circle cx="10" cy="17.5" r=".7" /><circle cx="14" cy="16.5" r=".7" /></svg><span>과학</span></button>
+          <button class="category-button" type="button" data-category="지리"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span>지리</span></button>
+          <button class="category-button" type="button" data-category="일반상식"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 3h4m-6-6a7 7 0 1 1 8 0c-1 .8-1 1.5-1 3h-6c0-1.5 0-2.2-1-3Z" /><path d="M12 4v2m6-1-1 2m-10-2 1 2" /></svg><span>일반상식</span></button>
         </div>
-        <button class="primary full" type="button" data-category="전체">전체 도전 <span>(40문제)</span></button>
+        <button class="primary full category-button all-category-button" type="button" data-category="전체"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 6 5 5v2H4v-2l5-5-1-6Zm4 13v4m-4 0h8M7 6H4v2a3 3 0 0 0 4 3m9-5h3v2a3 3 0 0 1-4 3" /></svg><span>전체 도전 <span>(40문제)</span></span></button>
         <button id="start-leaderboard-button" class="secondary full" type="button">순위표 보기</button>
       </form>
     </section>
