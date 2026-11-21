@@ -13,7 +13,7 @@
     },
     "codex": {
       "executor": {
-        "effort": "medium"
+        "effort": "high"
       },
       "reviewer": {
         "effort": "low"

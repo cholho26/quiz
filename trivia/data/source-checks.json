@@ -1,0 +1,805 @@
+[
+  {
+    "id": "kh-001",
+    "url": "https://encykorea.aks.ac.kr/Article/E0065805",
+    "keywords": [
+      "훈민정음",
+      "1446",
+      "세종"
+    ],
+    "method": "auto",
+    "titleIncludes": "훈민정음"
+  },
+  {
+    "id": "kh-001",
+    "url": "https://contents.history.go.kr/id/hm_091_0040",
+    "keywords": [
+      "훈민정음",
+      "세종"
+    ],
+    "method": "auto",
+    "titleIncludes": "훈민정음"
+  },
+  {
+    "id": "kh-002",
+    "url": "https://encykorea.aks.ac.kr/Article/E0002296",
+    "keywords": [
+      "경국대전",
+      "성종",
+      "1485"
+    ],
+    "method": "auto",
+    "titleIncludes": "경국대전"
+  },
+  {
+    "id": "kh-002",
+    "url": "https://contents.history.go.kr/mobile/ts/view.do?levelId=ts_b02",
+    "keywords": [
+      "경국대전",
+      "1485"
+    ],
+    "method": "auto",
+    "titleIncludes": "경국대전"
+  },
+  {
+    "id": "kh-003",
+    "url": "https://encykorea.aks.ac.kr/Article/E0018250",
+    "keywords": [
+      "명량",
+      "1597",
+      "이순신"
+    ],
+    "method": "auto",
+    "titleIncludes": "명량대첩"
+  },
+  {
+    "id": "kh-003",
+    "url": "https://contents.history.go.kr/front/kc/relatedInfoViewPopup.do?infoId=i_0500120",
+    "keywords": [
+      "명량",
+      "13척"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "kh-004",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019473",
+    "keywords": [
+      "문무왕",
+      "기벌포",
+      "676"
+    ],
+    "method": "auto",
+    "titleIncludes": "문무왕"
+  },
+  {
+    "id": "kh-004",
+    "url": "https://contents.history.go.kr/id/ta_h61_0040_0020_0030",
+    "keywords": [
+      "기벌포",
+      "676"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "kh-005",
+    "url": "https://encykorea.aks.ac.kr/Article/E0058860",
+    "keywords": [
+      "탕평",
+      "영조"
+    ],
+    "method": "auto",
+    "titleIncludes": "탕평책"
+  },
+  {
+    "id": "kh-005",
+    "url": "https://contents.history.go.kr/id/ta_p51r_0040_0030_0010_0010",
+    "keywords": [
+      "영조",
+      "탕평책"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "kh-006",
+    "url": "https://encykorea.aks.ac.kr/Article/E0003841",
+    "keywords": [
+      "대조영",
+      "698",
+      "동모산"
+    ],
+    "method": "auto",
+    "titleIncludes": "고왕"
+  },
+  {
+    "id": "kh-006",
+    "url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_030_0010&treeId=020103",
+    "keywords": [
+      "대조영",
+      "발해"
+    ],
+    "method": "auto",
+    "titleIncludes": "발해의 건국"
+  },
+  {
+    "id": "kh-007",
+    "url": "https://encykorea.aks.ac.kr/Article/E0065813",
+    "keywords": [
+      "훈요",
+      "태조"
+    ],
+    "method": "auto",
+    "titleIncludes": "훈요십조"
+  },
+  {
+    "id": "kh-007",
+    "url": "https://contents.history.go.kr/eh_kk/teach/notebook/data/49_d01.htm",
+    "keywords": [
+      "훈요십조",
+      "태조"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "kh-008",
+    "url": "https://encykorea.aks.ac.kr/Article/E0026772",
+    "keywords": [
+      "3·1운동",
+      "1919"
+    ],
+    "method": "auto",
+    "titleIncludes": "3·1운동"
+  },
+  {
+    "id": "kh-008",
+    "url": "https://theme.archives.go.kr/next/nationalArchives/subPage/nationalArchives11.do",
+    "keywords": [
+      "1919",
+      "독립선언"
+    ],
+    "method": "auto",
+    "titleIncludes": "3.1운동"
+  },
+  {
+    "id": "kh-009",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019018",
+    "keywords": [
+      "무령왕",
+      "1971",
+      "공주"
+    ],
+    "method": "auto",
+    "titleIncludes": "무령왕릉"
+  },
+  {
+    "id": "kh-009",
+    "url": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_10&levelId=kc_r100380",
+    "keywords": [
+      "무령왕릉",
+      "1971"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "kh-010",
+    "url": "https://encykorea.aks.ac.kr/Article/E0047854",
+    "keywords": [
+      "자격루",
+      "장영실"
+    ],
+    "method": "auto",
+    "titleIncludes": "자격루"
+  },
+  {
+    "id": "kh-010",
+    "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_015_0040_0050_0020",
+    "keywords": [
+      "자격루",
+      "세종"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "sc-001",
+    "url": "https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=8&Units=SI",
+    "keywords": [
+      "H2O",
+      "Water"
+    ],
+    "method": "auto",
+    "titleIncludes": "Water"
+  },
+  {
+    "id": "sc-001",
+    "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15377",
+    "keywords": [
+      "H2O",
+      "water"
+    ],
+    "method": "auto",
+    "titleIncludes": "water"
+  },
+  {
+    "id": "sc-002",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "keywords": [
+      "Jupiter",
+      "largest"
+    ],
+    "method": "auto",
+    "titleIncludes": "Jupiter"
+  },
+  {
+    "id": "sc-002",
+    "url": "https://airandspace.si.edu/explore/stories/jupiter",
+    "keywords": [
+      "Jupiter",
+      "largest"
+    ],
+    "method": "auto",
+    "titleIncludes": "Jupiter"
+  },
+  {
+    "id": "sc-003",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+    "keywords": [
+      "photosynthesis",
+      "carbon dioxide",
+      "sunlight"
+    ],
+    "method": "auto",
+    "titleIncludes": "Carbon Cycle"
+  },
+  {
+    "id": "sc-003",
+    "url": "https://lod.nal.usda.gov/nalt/en/page/14059",
+    "keywords": [
+      "photosynthesis",
+      "carbon dioxide"
+    ],
+    "method": "auto",
+    "titleIncludes": "photosynthesis"
+  },
+  {
+    "id": "sc-004",
+    "url": "https://www.energy.gov/science/doe-explainselectrons",
+    "keywords": [
+      "electron",
+      "negative"
+    ],
+    "method": "auto",
+    "titleIncludes": "Electrons"
+  },
+  {
+    "id": "sc-004",
+    "url": "https://webzine.kps.or.kr/?idx=16865&p=5_view",
+    "keywords": [
+      "전자",
+      "음전하"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "sc-005",
+    "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+    "keywords": [
+      "0 °C",
+      "freezing point of water"
+    ],
+    "method": "auto",
+    "titleIncludes": "Temperature"
+  },
+  {
+    "id": "sc-005",
+    "url": "https://www.kriss.re.kr/gallery.es?act=view&b_list=12&bid=0002&keyField=&list_no=2977&mid=a10106030000&nPage=1&orderby=&vlist_no_npage=2",
+    "keywords": [
+      "어는점",
+      "0"
+    ],
+    "method": "auto",
+    "titleIncludes": "온도 단위"
+  },
+  {
+    "id": "sc-006",
+    "url": "https://science.nasa.gov/earth/facts/",
+    "keywords": [
+      "nitrogen",
+      "78"
+    ],
+    "method": "auto",
+    "titleIncludes": "Earth"
+  },
+  {
+    "id": "sc-006",
+    "url": "https://scied.ucar.edu/learning-zone/air-quality/whats-in-the-air",
+    "keywords": [
+      "nitrogen",
+      "78"
+    ],
+    "method": "auto",
+    "titleIncludes": "Air"
+  },
+  {
+    "id": "sc-007",
+    "url": "https://www.aps.org/apsnews/2000/07/isaac-newton-principia",
+    "keywords": [
+      "Newton",
+      "gravitation"
+    ],
+    "method": "auto",
+    "titleIncludes": "Newton"
+  },
+  {
+    "id": "sc-007",
+    "url": "https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm",
+    "keywords": [
+      "Newton",
+      "Universal Gravitation"
+    ],
+    "method": "auto",
+    "titleIncludes": "Gravitation"
+  },
+  {
+    "id": "sc-008",
+    "url": "https://www.nhlbi.nih.gov/health/heart",
+    "keywords": [
+      "heart",
+      "pump",
+      "blood"
+    ],
+    "method": "auto",
+    "titleIncludes": "Heart"
+  },
+  {
+    "id": "sc-008",
+    "url": "https://www.cdc.gov/heart-defects/how-the-heart-works/index.html",
+    "keywords": [
+      "heart",
+      "pumps blood"
+    ],
+    "method": "auto",
+    "titleIncludes": "Heart"
+  },
+  {
+    "id": "sc-009",
+    "url": "https://www.esa.int/media/how-loud-is-space",
+    "keywords": [
+      "vacuum",
+      "sound"
+    ],
+    "method": "auto",
+    "titleIncludes": "space"
+  },
+  {
+    "id": "sc-009",
+    "url": "https://www.nasa.gov/universe/new-nasa-black-hole-sonifications-with-a-remix/",
+    "keywords": [
+      "sound",
+      "vacuum"
+    ],
+    "method": "auto",
+    "titleIncludes": "Sonification"
+  },
+  {
+    "id": "sc-010",
+    "url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA?id=48",
+    "keywords": [
+      "DNA",
+      "genetic"
+    ],
+    "method": "auto",
+    "titleIncludes": "DNA"
+  },
+  {
+    "id": "sc-010",
+    "url": "https://medlineplus.gov/genetics/understanding/basics/dna/",
+    "keywords": [
+      "DNA",
+      "nucleus"
+    ],
+    "method": "auto",
+    "titleIncludes": "DNA"
+  },
+  {
+    "id": "ge-001",
+    "url": "https://encykorea.aks.ac.kr/Article/E0061563",
+    "keywords": [
+      "한라산",
+      "제주"
+    ],
+    "method": "auto",
+    "titleIncludes": "한라산"
+  },
+  {
+    "id": "ge-001",
+    "url": "https://www.jeju.go.kr/geopark/intro/worldnatural/hallasan.htm",
+    "keywords": [
+      "한라산",
+      "가장 높은"
+    ],
+    "method": "auto",
+    "titleIncludes": "한라산"
+  },
+  {
+    "id": "ge-002",
+    "url": "https://oceanexplorer.noaa.gov/ocean-fact/pacific-size/",
+    "keywords": [
+      "Pacific",
+      "largest"
+    ],
+    "method": "auto",
+    "titleIncludes": "Pacific"
+  },
+  {
+    "id": "ge-002",
+    "url": "https://science.nasa.gov/blogs/notes-from-the-field/2014/04/24/the-pacific-or-peaceful-ocean/",
+    "keywords": [
+      "Pacific",
+      "largest"
+    ],
+    "method": "auto",
+    "titleIncludes": "Pacific"
+  },
+  {
+    "id": "ge-003",
+    "url": "https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=84",
+    "keywords": [
+      "러시아",
+      "1709만"
+    ],
+    "method": "auto",
+    "titleIncludes": "외교부"
+  },
+  {
+    "id": "ge-003",
+    "url": "https://m.korea.kr/archive/expDocView.do?docId=28465",
+    "keywords": [
+      "러시아",
+      "세계 최대"
+    ],
+    "method": "auto",
+    "titleIncludes": "러시아"
+  },
+  {
+    "id": "ge-004",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-great-bend-of-the-nile-day-and-night/",
+    "keywords": [
+      "Nile",
+      "Egypt"
+    ],
+    "method": "auto",
+    "titleIncludes": "Nile"
+  },
+  {
+    "id": "ge-004",
+    "url": "https://encykorea.aks.ac.kr/Article/E0046148",
+    "keywords": [
+      "이집트",
+      "나일강"
+    ],
+    "method": "auto",
+    "titleIncludes": "이집트"
+  },
+  {
+    "id": "ge-005",
+    "url": "https://www.nca.gov.au/education/canberras-history/canberra-seat-government",
+    "keywords": [
+      "Canberra",
+      "capital"
+    ],
+    "method": "auto",
+    "titleIncludes": "Canberra"
+  },
+  {
+    "id": "ge-005",
+    "url": "https://www.studyaustralia.gov.au/en/life-in-australia/locations-in-australia/australian-capital-territory-canberra",
+    "keywords": [
+      "Canberra",
+      "capital"
+    ],
+    "method": "auto",
+    "titleIncludes": "Canberra"
+  },
+  {
+    "id": "ge-006",
+    "url": "https://www.nasa.gov/image-article/andes-mountain-range/",
+    "keywords": [
+      "Andes",
+      "South America"
+    ],
+    "method": "auto",
+    "titleIncludes": "Andes"
+  },
+  {
+    "id": "ge-006",
+    "url": "https://pubs.usgs.gov/pp/p1386i/peru/intro.html",
+    "keywords": [
+      "Andes",
+      "Pacific"
+    ],
+    "method": "auto",
+    "titleIncludes": "Peru"
+  },
+  {
+    "id": "ge-007",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-ural-mountains-87198/",
+    "keywords": [
+      "Ural",
+      "Europe",
+      "Asia"
+    ],
+    "method": "auto",
+    "titleIncludes": "Ural"
+  },
+  {
+    "id": "ge-007",
+    "url": "https://www.eea.europa.eu/en/analysis/publications/92-826-5409-5/page003new.html",
+    "keywords": [
+      "Ural",
+      "Asia"
+    ],
+    "method": "auto",
+    "titleIncludes": "boundaries"
+  },
+  {
+    "id": "ge-008",
+    "url": "https://science.nasa.gov/earth/earth-observatory/dust-and-clouds-dance-over-the-sahara-84400/",
+    "keywords": [
+      "Sahara",
+      "Africa"
+    ],
+    "method": "auto",
+    "titleIncludes": "Sahara"
+  },
+  {
+    "id": "ge-008",
+    "url": "https://pubs.usgs.gov/gip/deserts/types/",
+    "keywords": [
+      "Sahara",
+      "Africa"
+    ],
+    "method": "auto",
+    "titleIncludes": "Deserts"
+  },
+  {
+    "id": "ge-009",
+    "url": "https://encykorea.aks.ac.kr/Article/E0015953",
+    "keywords": [
+      "독도",
+      "동도",
+      "서도"
+    ],
+    "method": "auto",
+    "titleIncludes": "독도"
+  },
+  {
+    "id": "ge-009",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148656108",
+    "keywords": [
+      "독도",
+      "고유"
+    ],
+    "method": "auto",
+    "titleIncludes": "독도"
+  },
+  {
+    "id": "ge-010",
+    "url": "https://science.nasa.gov/earth/earth-observatory/the-worlds-tallest-mountain-82578/",
+    "keywords": [
+      "Everest",
+      "Himalaya"
+    ],
+    "method": "auto",
+    "titleIncludes": "Mountain"
+  },
+  {
+    "id": "ge-010",
+    "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+    "keywords": [
+      "Everest",
+      "Himalaya"
+    ],
+    "method": "auto",
+    "titleIncludes": "Himalaya"
+  },
+  {
+    "id": "gk-001",
+    "url": "https://olympics.com/ioc/olympic-rings",
+    "keywords": [
+      "five",
+      "rings"
+    ],
+    "method": "auto",
+    "titleIncludes": "Olympic rings"
+  },
+  {
+    "id": "gk-001",
+    "url": "https://encykorea.aks.ac.kr/Article/E0038884",
+    "keywords": [
+      "오륜기",
+      "5대륙"
+    ],
+    "method": "auto",
+    "titleIncludes": "올림픽"
+  },
+  {
+    "id": "gk-002",
+    "url": "https://www.bok.or.kr/portal/bbs/P0000547/view.do?nttId=92623&menuNo=200387",
+    "keywords": [
+      "한국은행",
+      "발행"
+    ],
+    "method": "auto",
+    "titleIncludes": "화폐"
+  },
+  {
+    "id": "gk-002",
+    "url": "https://encykorea.aks.ac.kr/Article/E0061353",
+    "keywords": [
+      "한국은행",
+      "발행"
+    ],
+    "method": "auto",
+    "titleIncludes": "한국은행"
+  },
+  {
+    "id": "gk-003",
+    "url": "https://constitution.assembly.go.kr/nacon/main/contents.do?menuNo=1200033",
+    "keywords": [
+      "입법권은 국회에 속한다",
+      "제40조"
+    ],
+    "method": "auto"
+  },
+  {
+    "id": "gk-003",
+    "url": "https://www.ccourt.go.kr/site/kor/ex/bbs/View.do?cbIdx=1147&bcIdx=985340",
+    "keywords": [
+      "입법권은 국회에 속한다",
+      "대통령"
+    ],
+    "method": "auto",
+    "titleIncludes": "헌법"
+  },
+  {
+    "id": "gk-004",
+    "url": "https://www.epa.gov/earthday",
+    "keywords": [
+      "Earth Day",
+      "April 22"
+    ],
+    "method": "auto",
+    "titleIncludes": "Earth Day"
+  },
+  {
+    "id": "gk-004",
+    "url": "https://www.un.org/en/node/216802",
+    "keywords": [
+      "Earth Day",
+      "22 April"
+    ],
+    "method": "auto",
+    "titleIncludes": "Earth Day"
+  },
+  {
+    "id": "gk-005",
+    "url": "https://www.un.org/en/visit",
+    "keywords": [
+      "New York",
+      "Headquarters"
+    ],
+    "method": "auto",
+    "titleIncludes": "New York"
+  },
+  {
+    "id": "gk-005",
+    "url": "https://encykorea.aks.ac.kr/Article/E0006469",
+    "keywords": [
+      "국제연합",
+      "뉴욕"
+    ],
+    "method": "auto",
+    "titleIncludes": "국제연합"
+  },
+  {
+    "id": "gk-006",
+    "url": "https://www.nobelprize.org/alfred-nobel/",
+    "keywords": [
+      "Nobel",
+      "dynamite"
+    ],
+    "method": "auto",
+    "titleIncludes": "NobelPrize"
+  },
+  {
+    "id": "gk-006",
+    "url": "https://www.sciencehistory.org/education/scientific-biographies/alfred-nobel/",
+    "keywords": [
+      "Nobel",
+      "dynamite"
+    ],
+    "method": "auto",
+    "titleIncludes": "Alfred Nobel"
+  },
+  {
+    "id": "gk-007",
+    "url": "https://encykorea.aks.ac.kr/Article/E0052160",
+    "keywords": [
+      "조선왕조실록",
+      "태조",
+      "철종"
+    ],
+    "method": "auto",
+    "titleIncludes": "조선왕조실록"
+  },
+  {
+    "id": "gk-007",
+    "url": "https://contents.history.go.kr/mobile/tt/view.do?levelId=tt_b56",
+    "keywords": [
+      "조선왕조실록",
+      "472"
+    ],
+    "method": "auto",
+    "titleIncludes": "조선왕조실록"
+  },
+  {
+    "id": "gk-008",
+    "url": "https://www.theifab.com/laws/2025-26/the-players/",
+    "keywords": [
+      "eleven",
+      "goalkeeper"
+    ],
+    "method": "auto",
+    "titleIncludes": "Players"
+  },
+  {
+    "id": "gk-008",
+    "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-3---the-players",
+    "keywords": [
+      "eleven",
+      "goalkeeper"
+    ],
+    "method": "auto",
+    "titleIncludes": "Players"
+  },
+  {
+    "id": "gk-009",
+    "url": "https://csrc.nist.gov/glossary/term/central_processing_unit",
+    "keywords": [
+      "CPU",
+      "central processing unit"
+    ],
+    "method": "auto",
+    "titleIncludes": "Central Processing Unit"
+  },
+  {
+    "id": "gk-009",
+    "url": "https://technav.ieee.org/topic/central-processing-unit/",
+    "keywords": [
+      "central processing unit",
+      "instructions"
+    ],
+    "method": "auto",
+    "titleIncludes": "Central Processing Unit"
+  },
+  {
+    "id": "gk-010",
+    "url": "https://www.who.int/about",
+    "keywords": [
+      "World Health Organization",
+      "WHO"
+    ],
+    "method": "auto",
+    "titleIncludes": "WHO"
+  },
+  {
+    "id": "gk-010",
+    "url": "https://www.un.org/en/about-us/un-system",
+    "keywords": [
+      "World Health Organization",
+      "WHO"
+    ],
+    "method": "auto",
+    "titleIncludes": "UN System"
+  }
+]

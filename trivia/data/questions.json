@@ -14,13 +14,13 @@
     "sources": [
       {
         "title": "훈민정음",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0065675"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065805"
       },
       {
-        "title": "훈민정음 반포",
+        "title": "훈민정음 반대 상소와 세종의 반박",
         "publisher": "국사편찬위원회 우리역사넷",
-        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_024_0040_0010_0010"
+        "url": "https://contents.history.go.kr/id/hm_091_0040"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -40,13 +40,13 @@
     "sources": [
       {
         "title": "경국대전",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0002882"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0002296"
       },
       {
-        "title": "경국대전",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=151900&ccbaCncl=N&ccbaCpno=1121115190000"
+        "title": "경국대전(經國大典)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/ts/view.do?levelId=ts_b02"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -66,13 +66,13 @@
     "sources": [
       {
         "title": "명량대첩",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0018390"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018250"
       },
       {
-        "title": "난중일기",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=007600&ccbaCncl=N&ccbaCpno=1123400760000"
+        "title": "한국사연대기 연관정보: 명량해전",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/kc/relatedInfoViewPopup.do?infoId=i_0500120"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -92,13 +92,13 @@
     "sources": [
       {
         "title": "문무왕",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0019623"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019473"
       },
       {
-        "title": "기벌포 전투와 삼국 통일",
+        "title": "역대 국사교과서: 삼국 통일",
         "publisher": "국사편찬위원회 우리역사넷",
-        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0020_0020_0020"
+        "url": "https://contents.history.go.kr/id/ta_h61_0040_0020_0030"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -117,14 +117,14 @@
     "explanation": "영조는 즉위 직후 탕평의 교서를 내리고 탕평비를 건립하며 탕평책을 적극 추진하였다.",
     "sources": [
       {
-        "title": "영조",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0037672"
+        "title": "탕평책",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0058860"
       },
       {
-        "title": "탕평비",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=21&ccbaAsno=003200&ccbaCncl=N&ccbaCpno=2111100320000"
+        "title": "역대 국사교과서: 영조의 치적",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/id/ta_p51r_0040_0030_0010_0010"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -143,9 +143,9 @@
     "explanation": "대조영은 고구려 멸망 후 유민을 이끌고 발해를 건국하여 남북국 시대를 열었다.",
     "sources": [
       {
-        "title": "대조영",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0014769"
+        "title": "고왕(대조영)",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003841"
       },
       {
         "title": "발해의 건국",
@@ -170,13 +170,13 @@
     "sources": [
       {
         "title": "훈요십조",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0065799"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065813"
       },
       {
-        "title": "훈요 10조",
+        "title": "자료마당: 훈요십조",
         "publisher": "국사편찬위원회 우리역사넷",
-        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_012_0020_0010_0010"
+        "url": "https://contents.history.go.kr/eh_kk/teach/notebook/data/49_d01.htm"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -196,11 +196,11 @@
     "sources": [
       {
         "title": "3·1운동",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0026645"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026772"
       },
       {
-        "title": "3·1운동 관련 독립선언서류",
+        "title": "국가지정기록물 제12호 3.1운동 관련 독립선언서류",
         "publisher": "국가기록원",
         "url": "https://theme.archives.go.kr/next/nationalArchives/subPage/nationalArchives11.do"
       }
@@ -222,13 +222,13 @@
     "sources": [
       {
         "title": "무령왕릉",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=13&ccbaAsno=001300&ccbaCncl=N&ccbaCpno=2133400130000"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019018"
       },
       {
-        "title": "무령왕릉",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0019315"
+        "title": "한국사연대기: 무령왕릉 발굴",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_10&levelId=kc_r100380"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -248,13 +248,13 @@
     "sources": [
       {
         "title": "자격루",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0047863"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047854"
       },
       {
-        "title": "창경궁 자격루",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=022900&ccbaCncl=N&ccbaCpno=1121102290000"
+        "title": "자격루",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_015_0040_0050_0020"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -273,14 +273,14 @@
     "explanation": "물은 수소(H) 2개와 산소(O) 1개로 구성되어 화학식은 H2O이다.",
     "sources": [
       {
-        "title": "Water (PubChem Compound Summary)",
-        "publisher": "PubChem (NIH/NLM)",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/962"
+        "title": "Water",
+        "publisher": "NIST Chemistry WebBook",
+        "url": "https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=8&Units=SI"
       },
       {
-        "title": "Water Science School",
-        "publisher": "USGS",
-        "url": "https://www.usgs.gov/special-topics/water-science-school"
+        "title": "water (CHEBI:15377)",
+        "publisher": "EMBL-EBI ChEBI",
+        "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15377"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -299,14 +299,14 @@
     "explanation": "목성은 태양계에서 부피와 질량이 가장 큰 거대 가스 행성이다.",
     "sources": [
       {
-        "title": "Jupiter Overview",
+        "title": "Jupiter Facts",
         "publisher": "NASA Science",
-        "url": "https://science.nasa.gov/jupiter/"
+        "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
       },
       {
-        "title": "행성들의 물리량",
-        "publisher": "한국천문연구원",
-        "url": "https://astro.kasi.re.kr/learning/pageView/5116"
+        "title": "Jupiter",
+        "publisher": "Smithsonian National Air and Space Museum",
+        "url": "https://airandspace.si.edu/explore/stories/jupiter"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -325,14 +325,14 @@
     "explanation": "광합성은 엽록체에서 빛에너지를 이용해 이산화탄소와 물을 포도당과 산소로 전환하는 과정이다.",
     "sources": [
       {
-        "title": "광합성",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0005232"
+        "title": "The Carbon Cycle",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/"
       },
       {
-        "title": "Photosynthesis",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/science/photosynthesis"
+        "title": "NAL Agricultural Thesaurus: photosynthesis",
+        "publisher": "USDA National Agricultural Library",
+        "url": "https://lod.nal.usda.gov/nalt/en/page/14059"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -351,14 +351,14 @@
     "explanation": "전자는 음전하(-1e)를 가진 기본 입자로 원자핵 주위 궤도에 분포한다.",
     "sources": [
       {
-        "title": "전자 특성",
-        "publisher": "한국물리학회",
-        "url": "https://webzine.kps.or.kr/?idx=16865&p=5_view"
+        "title": "DOE Explains...Electrons",
+        "publisher": "U.S. Department of Energy",
+        "url": "https://www.energy.gov/science/doe-explainselectrons"
       },
       {
-        "title": "Atomic Spectra Database",
-        "publisher": "NIST",
-        "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl"
+        "title": "전자 특성",
+        "publisher": "한국물리학회 물리학과 첨단기술",
+        "url": "https://webzine.kps.or.kr/?idx=16865&p=5_view"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -377,14 +377,14 @@
     "explanation": "1기압 조건에서 순수한 물의 빙점(어는점)은 섭씨 0도이다.",
     "sources": [
       {
+        "title": "SI Units – Temperature",
+        "publisher": "NIST",
+        "url": "https://www.nist.gov/pml/owm/si-units-temperature"
+      },
+      {
         "title": "온도 단위의 탄생에서 재정의까지",
         "publisher": "한국표준과학연구원",
         "url": "https://www.kriss.re.kr/gallery.es?act=view&b_list=12&bid=0002&keyField=&list_no=2977&mid=a10106030000&nPage=1&orderby=&vlist_no_npage=2"
-      },
-      {
-        "title": "SI units: temperature",
-        "publisher": "NIST",
-        "url": "https://www.nist.gov/pml/owm/si-units-temperature"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -404,13 +404,13 @@
     "sources": [
       {
         "title": "Facts About Earth",
-        "publisher": "NASA",
+        "publisher": "NASA Science",
         "url": "https://science.nasa.gov/earth/facts/"
       },
       {
-        "title": "Atmospheric composition",
-        "publisher": "Korea Meteorological Administration",
-        "url": "https://www.kma.go.kr/down/e-learning/middle/middle_02_1.pdf"
+        "title": "What's in the Air?",
+        "publisher": "UCAR Center for Science Education",
+        "url": "https://scied.ucar.edu/learning-zone/air-quality/whats-in-the-air"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -429,14 +429,14 @@
     "explanation": "아이작 뉴턴은 1687년 『프린키피아』에서 만유인력의 법칙과 운동 방정식을 정립하였다.",
     "sources": [
       {
-        "title": "Sir Isaac Newton’s Principia",
+        "title": "Sir Isaac Newton's Principia",
         "publisher": "American Physical Society",
         "url": "https://www.aps.org/apsnews/2000/07/isaac-newton-principia"
       },
       {
-        "title": "Isaac Newton",
-        "publisher": "The Royal Society",
-        "url": "https://makingscience.royalsociety.org/people/na8414"
+        "title": "Newton's theory of \"Universal Gravitation\"",
+        "publisher": "NASA Goddard Space Flight Center",
+        "url": "https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -455,14 +455,14 @@
     "explanation": "심장은 근육질의 펌프 기관으로 온몸에 산소와 영양분을 실은 혈액을 공급한다.",
     "sources": [
       {
-        "title": "Heart",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/science/heart"
+        "title": "How the Heart Works",
+        "publisher": "NHLBI (NIH)",
+        "url": "https://www.nhlbi.nih.gov/health/heart"
       },
       {
-        "title": "How the Heart Works: The Heart",
-        "publisher": "National Heart, Lung, and Blood Institute (NIH)",
-        "url": "https://www.nhlbi.nih.gov/health/heart"
+        "title": "How the Heart Works",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/heart-defects/how-the-heart-works/index.html"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -481,14 +481,14 @@
     "explanation": "소리는 매질의 진동으로 전파되므로 물질이 전혀 없는 진공 상태에서는 전파되지 않는다.",
     "sources": [
       {
-        "title": "Sound waves in the vacuum of space",
-        "publisher": "NASA",
-        "url": "https://science.nasa.gov/ems/02_anatomy/"
+        "title": "How loud is space?",
+        "publisher": "European Space Agency",
+        "url": "https://www.esa.int/media/how-loud-is-space"
       },
       {
-        "title": "Sound",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/science/sound-physics"
+        "title": "New NASA Black Hole Sonifications with a Remix",
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/universe/new-nasa-black-hole-sonifications-with-a-remix/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -508,13 +508,13 @@
     "sources": [
       {
         "title": "Deoxyribonucleic Acid (DNA)",
-        "publisher": "NHGRI",
+        "publisher": "NHGRI (NIH)",
         "url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA?id=48"
       },
       {
-        "title": "DNA",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/science/DNA"
+        "title": "What is DNA?",
+        "publisher": "MedlinePlus Genetics (NLM)",
+        "url": "https://medlineplus.gov/genetics/understanding/basics/dna/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -522,7 +522,7 @@
   {
     "id": "ge-001",
     "category": "지리",
-    "question": "대한민국(남한) 영토 내에서 가장 높은 산으로 제주도 중심부에 위치한 높이 1,947m의 산은?",
+    "question": "제주도 중앙에 솟아 있으며, 대한민국(남한)에서 가장 높은 산은?",
     "choices": [
       "한라산",
       "지리산",
@@ -530,17 +530,17 @@
       "덕유산"
     ],
     "answer": 0,
-    "explanation": "제주도 한라산은 해발 1,947m로 남한에서 가장 높은 산이자 화산섬의 중심축이다.",
+    "explanation": "한라산은 제주도 중앙에 솟은 화산으로, 남한에서 가장 높은 산이다.",
     "sources": [
       {
-        "title": "한라산천연보호구역",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=018200&ccbaCncl=N&ccbaCpno=1165001820000"
+        "title": "한라산",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061563"
       },
       {
-        "title": "한라산",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0061563"
+        "title": "한라산 학술적가치",
+        "publisher": "제주특별자치도 세계지질공원",
+        "url": "https://www.jeju.go.kr/geopark/intro/worldnatural/hallasan.htm"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -564,9 +564,9 @@
         "url": "https://oceanexplorer.noaa.gov/ocean-fact/pacific-size/"
       },
       {
-        "title": "Pub. 120: Pacific Ocean",
-        "publisher": "National Geospatial-Intelligence Agency",
-        "url": "https://msi.nga.mil/api/publications/download?key=16694492%2FSFH00000%2FPub120bk.pdf&type=view"
+        "title": "The Pacific or \"Peaceful\" Ocean",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/blogs/notes-from-the-field/2014/04/24/the-pacific-or-peaceful-ocean/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -585,14 +585,14 @@
     "explanation": "러시아는 국토 면적이 약 1,709만 ㎢로 전 세계에서 영토가 가장 넓은 국가이다.",
     "sources": [
       {
-        "title": "Russia",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/place/Russia"
+        "title": "국가/지역 정보: 러시아",
+        "publisher": "외교부",
+        "url": "https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=84"
       },
       {
-        "title": "Russia",
-        "publisher": "CIA",
-        "url": "https://www.cia.gov/the-world-factbook/countries/russia/"
+        "title": "러시아 개황",
+        "publisher": "대한민국 정책브리핑(문화체육관광부)",
+        "url": "https://m.korea.kr/archive/expDocView.do?docId=28465"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -600,7 +600,7 @@
   {
     "id": "ge-004",
     "category": "지리",
-    "question": "아프리카 북동부를 흐르며 지중해로 흘러드는 세계에서 가장 긴 강은?",
+    "question": "이집트 국토를 남쪽에서 북쪽으로 가로질러 흐르는 강은?",
     "choices": [
       "아마존강",
       "양쯔강",
@@ -608,7 +608,7 @@
       "나일강"
     ],
     "answer": 3,
-    "explanation": "나일강은 아프리카 동북부를 남쪽에서 북쪽으로 흘러 지중해로 유입되는 강이다.",
+    "explanation": "나일강은 이집트를 남북으로 가로질러 흐르며, 이집트 문명의 젖줄이 되었다.",
     "sources": [
       {
         "title": "The Great Bend of the Nile, Day and Night",
@@ -616,7 +616,7 @@
         "url": "https://science.nasa.gov/earth/earth-observatory/the-great-bend-of-the-nile-day-and-night/"
       },
       {
-        "title": "Egypt",
+        "title": "이집트",
         "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
         "url": "https://encykorea.aks.ac.kr/Article/E0046148"
       }
@@ -637,14 +637,14 @@
     "explanation": "오스트레일리아의 수도는 캔버라로, 시드니와 멜버른 간의 절충안으로 건설된 계획도시이다.",
     "sources": [
       {
-        "title": "Canberra",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/place/Canberra"
+        "title": "Canberra, the Seat of Government",
+        "publisher": "National Capital Authority (Australian Government)",
+        "url": "https://www.nca.gov.au/education/canberras-history/canberra-seat-government"
       },
       {
-        "title": "Australian Capital Territory",
-        "publisher": "Australian Bureau of Statistics",
-        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/latest-release"
+        "title": "Canberra, Australian Capital Territory",
+        "publisher": "Study Australia (Austrade)",
+        "url": "https://www.studyaustralia.gov.au/en/life-in-australia/locations-in-australia/australian-capital-territory-canberra"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -652,7 +652,7 @@
   {
     "id": "ge-006",
     "category": "지리",
-    "question": "남아메리카 대륙의 태평양 연안을 따라 남북으로 약 7,000km 이상 뻗어 있는 세계 최장의 육상 산맥은?",
+    "question": "남아메리카 대륙의 서쪽, 태평양 연안을 따라 남북으로 길게 뻗어 있는 산맥은?",
     "choices": [
       "로키산맥",
       "안데스산맥",
@@ -660,16 +660,16 @@
       "알프스산맥"
     ],
     "answer": 1,
-    "explanation": "안데스산맥은 남아메리카 서부를 따라 남북으로 길게 뻗은 세계에서 가장 긴 육상 산맥이다.",
+    "explanation": "안데스산맥은 남아메리카 서부 태평양 연안을 따라 남북으로 길게 뻗은 산맥이다.",
     "sources": [
       {
-        "title": "Looking Down on the Andes",
-        "publisher": "NASA Earth Observatory",
-        "url": "https://science.nasa.gov/earth/earth-observatory/looking-down-on-the-andes-151670/"
+        "title": "The Andes Mountain range",
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/image-article/andes-mountain-range/"
       },
       {
-        "title": "Peru - Intro",
-        "publisher": "U.S. Geological Survey",
+        "title": "Geology of Peru – Introduction (USGS Professional Paper 1386-I)",
+        "publisher": "USGS",
         "url": "https://pubs.usgs.gov/pp/p1386i/peru/intro.html"
       }
     ],
@@ -694,9 +694,9 @@
         "url": "https://science.nasa.gov/earth/earth-observatory/the-ural-mountains-87198/"
       },
       {
-        "title": "대한민국 국가지도집: 우랄산맥",
-        "publisher": "국토지리정보원 대한민국 국가지도집",
-        "url": "https://nationalatlas.ngii.go.kr/pages/page_1200.php"
+        "title": "The continent – Extent and boundaries",
+        "publisher": "European Environment Agency",
+        "url": "https://www.eea.europa.eu/en/analysis/publications/92-826-5409-5/page003new.html"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -704,7 +704,7 @@
   {
     "id": "ge-008",
     "category": "지리",
-    "question": "아프리카 대륙 북부의 대부분을 차지하며 세계에서 면적이 가장 넓은 모래·암석 건조 사막은?",
+    "question": "아프리카 대륙 북부의 넓은 지역에 펼쳐져 있는 사막은?",
     "choices": [
       "고비사막",
       "칼라하리사막",
@@ -712,17 +712,17 @@
       "사하라사막"
     ],
     "answer": 3,
-    "explanation": "사하라사막은 면적이 약 900만 ㎢에 달하는 아프리카 북부의 세계 최대 온난 사막이다.",
+    "explanation": "사하라사막은 아프리카 대륙 북부의 넓은 지역에 걸쳐 펼쳐진 사막이다.",
     "sources": [
       {
         "title": "Dust and Clouds Dance Over the Sahara",
-        "publisher": "NASA",
+        "publisher": "NASA Earth Observatory",
         "url": "https://science.nasa.gov/earth/earth-observatory/dust-and-clouds-dance-over-the-sahara-84400/"
       },
       {
-        "title": "Sahara",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/place/Sahara-desert-Africa"
+        "title": "Types of Deserts",
+        "publisher": "USGS",
+        "url": "https://pubs.usgs.gov/gip/deserts/types/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -738,17 +738,17 @@
       "백령도"
     ],
     "answer": 0,
-    "explanation": "독도는 대한민국 가장 동쪽에 위치한 섬으로 천연기념물(천연보호구역)로 지정되어 있다.",
+    "explanation": "독도는 동도와 서도 등으로 이루어진 대한민국 고유의 영토이다.",
     "sources": [
       {
-        "title": "독도 천연보호구역",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=033600&ccbaCncl=N&ccbaCpno=1164703360000"
+        "title": "독도",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015953"
       },
       {
-        "title": "독도",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0015953"
+        "title": "외교부, '독도에 대한 기본 입장' 홈페이지 게재",
+        "publisher": "대한민국 정책브리핑(문화체육관광부)",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148656108"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -756,7 +756,7 @@
   {
     "id": "ge-010",
     "category": "지리",
-    "question": "세계 최고봉인 에베레스트산(해발 8,848.86m)이 속해 있는 아시아의 거대한 산맥은?",
+    "question": "세계 최고봉인 에베레스트산이 속해 있는 아시아의 산맥은?",
     "choices": [
       "알프스산맥",
       "히말라야산맥",
@@ -767,14 +767,14 @@
     "explanation": "히말라야산맥은 인도판과 유라시아판의 충돌로 형성된 거대 산맥으로 에베레스트산을 품고 있다.",
     "sources": [
       {
-        "title": "The Himalayas",
-        "publisher": "NASA Science",
-        "url": "https://science.nasa.gov/resource/the-himalayas/"
+        "title": "The World's Tallest Mountain",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-worlds-tallest-mountain-82578/"
       },
       {
-        "title": "대한민국 국가지도집: 히말라야산맥",
-        "publisher": "국토지리정보원 대한민국 국가지도집",
-        "url": "https://nationalatlas.ngii.go.kr/pages/page_1200.php"
+        "title": "The Himalayas (This Dynamic Earth)",
+        "publisher": "USGS",
+        "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -793,14 +793,14 @@
     "explanation": "올림픽 오륜기는 세계 5대륙의 화합을 상징하는 5개의 고리로 되어 있다.",
     "sources": [
       {
-        "title": "Olympic rings",
+        "title": "Olympic rings - Symbol of the Olympic Movement",
         "publisher": "International Olympic Committee",
         "url": "https://olympics.com/ioc/olympic-rings"
       },
       {
-        "title": "Olympic Properties: Olympic Rings",
-        "publisher": "Korean Sport & Olympic Committee",
-        "url": "https://www.sports.or.kr/sports/cmmn/file/fileDown.do?atchFileId=9498ff4d8ded49b39d42bc2399e9db56&fileSn=3&menuNo=200024"
+        "title": "올림픽대회",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0038884"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -819,14 +819,14 @@
     "explanation": "한국은행은 대한민국 중앙은행으로서 화폐(은행권 및 주화)의 발행 권한을 독점적으로 가진다.",
     "sources": [
       {
-        "title": "Bank of Korea banknotes and coins",
-        "publisher": "Bank of Korea",
-        "url": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400189"
+        "title": "화폐는 중앙은행만이 발행한다?",
+        "publisher": "한국은행",
+        "url": "https://www.bok.or.kr/portal/bbs/P0000547/view.do?nttId=92623&menuNo=200387"
       },
       {
-        "title": "Bank of Korea Act",
-        "publisher": "Ministry of Government Legislation",
-        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%EB%B2%95"
+        "title": "한국은행",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061353"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -845,14 +845,14 @@
     "explanation": "대한민국 헌법 제40조는 '입법권은 국회에 속한다'라고 규정하고 있다.",
     "sources": [
       {
-        "title": "대한민국 헌법 제40조",
-        "publisher": "법제처 국가법령정보센터",
-        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95/%EC%A0%9C40%EC%A1%B0"
+        "title": "대한민국 헌정포털: 대한민국헌법",
+        "publisher": "대한민국 국회",
+        "url": "https://constitution.assembly.go.kr/nacon/main/contents.do?menuNo=1200033"
       },
       {
-        "title": "국회의 권한",
-        "publisher": "대한민국 국회",
-        "url": "https://www.assembly.go.kr/portal/main/contents.do?menuNo=600004"
+        "title": "헌법",
+        "publisher": "헌법재판소",
+        "url": "https://www.ccourt.go.kr/site/kor/ex/bbs/View.do?cbIdx=1147&bcIdx=985340"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -876,7 +876,7 @@
         "url": "https://www.epa.gov/earthday"
       },
       {
-        "title": "Stories from the UN Archive: UN proclaims world’s first Earth Day",
+        "title": "Stories from the UN Archive: UN proclaims world's first Earth Day",
         "publisher": "United Nations",
         "url": "https://www.un.org/en/node/216802"
       }
@@ -902,9 +902,9 @@
         "url": "https://www.un.org/en/visit"
       },
       {
-        "title": "What is the address of the United Nations Headquarters?",
-        "publisher": "UN Dag Hammarskjold Library",
-        "url": "https://ask.un.org/faq/14362"
+        "title": "국제연합",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0006469"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -924,13 +924,13 @@
     "sources": [
       {
         "title": "Alfred Nobel",
-        "publisher": "The Nobel Prize",
+        "publisher": "Nobel Prize Outreach (NobelPrize.org)",
         "url": "https://www.nobelprize.org/alfred-nobel/"
       },
       {
-        "title": "Dynamite",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/technology/dynamite"
+        "title": "Alfred Nobel",
+        "publisher": "Science History Institute",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/alfred-nobel/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -950,13 +950,13 @@
     "sources": [
       {
         "title": "조선왕조실록",
-        "publisher": "국가유산청 국가유산포털",
-        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=015100&ccbaCncl=N&ccbaCpno=1121101510000"
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0052160"
       },
       {
         "title": "조선왕조실록",
-        "publisher": "한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0052163"
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/tt/view.do?levelId=tt_b56"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -980,9 +980,9 @@
         "url": "https://www.theifab.com/laws/2025-26/the-players/"
       },
       {
-        "title": "축구 경기 규칙",
-        "publisher": "대한축구협회",
-        "url": "https://www.kfa.or.kr/layer_popup/popup_live.php?act=rule"
+        "title": "Law 3 - The Players",
+        "publisher": "The Football Association",
+        "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-3---the-players"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -1001,14 +1001,14 @@
     "explanation": "CPU(Central Processing Unit, 중앙처리장치)는 컴퓨터의 두뇌 역할을 하는 기본 연산 제어 장치이다.",
     "sources": [
       {
-        "title": "CPU",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/technology/central-processing-unit"
+        "title": "Central Processing Unit - Glossary",
+        "publisher": "NIST Computer Security Resource Center",
+        "url": "https://csrc.nist.gov/glossary/term/central_processing_unit"
       },
       {
-        "title": "Central processing unit",
-        "publisher": "NIST",
-        "url": "https://csrc.nist.gov/glossary/term/central_processing_unit"
+        "title": "Central Processing Unit",
+        "publisher": "IEEE Technology Navigator",
+        "url": "https://technav.ieee.org/topic/central-processing-unit/"
       }
     ],
     "verifiedAt": "2026-11-21"
@@ -1028,13 +1028,13 @@
     "sources": [
       {
         "title": "About WHO",
-        "publisher": "WHO",
+        "publisher": "World Health Organization",
         "url": "https://www.who.int/about"
       },
       {
-        "title": "WHO",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/topic/World-Health-Organization"
+        "title": "UN System",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/about-us/un-system"
       }
     ],
     "verifiedAt": "2026-11-21"

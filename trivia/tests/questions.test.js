@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const questionsPath = path.resolve(__dirname, '../data/questions.json');
+const sourceChecksPath = path.resolve(__dirname, '../data/source-checks.json');
 
 test('questions.json validation', async (t) => {
   await t.test('file exists and is valid JSON array', () => {
@@ -105,6 +106,7 @@ test('questions.json validation', async (t) => {
   });
 
   await t.test('sources validation', () => {
+    const sourceUrlsByQuestion = new Map();
     for (const q of questions) {
       assert.ok(Array.isArray(q.sources), `sources must be array for id ${q.id}`);
       assert.ok(q.sources.length >= 2, `sources must have at least 2 items for id ${q.id}`);
@@ -114,6 +116,7 @@ test('questions.json validation', async (t) => {
         assert.ok(typeof src.title === 'string' && src.title.trim().length > 0, `source title required for id ${q.id}`);
         assert.ok(typeof src.publisher === 'string' && src.publisher.trim().length > 0, `source publisher required for id ${q.id}`);
         assert.ok(typeof src.url === 'string' && src.url.startsWith('https://'), `source url must start with https:// for id ${q.id}`);
+        assert.ok(!/\.pdf(?:$|\?)/i.test(src.url) && !/(?:fileDown|download)/i.test(src.url), `source URL must not be a PDF or file download for id ${q.id}: ${src.url}`);
         let parsedUrl;
         assert.doesNotThrow(() => { parsedUrl = new URL(src.url); }, `source URL must be valid for id ${q.id}`);
         assert.ok(!(parsedUrl.pathname === '/' || parsedUrl.pathname === '') || parsedUrl.search.length > 0,
@@ -122,6 +125,37 @@ test('questions.json validation', async (t) => {
       }
 
       assert.ok(publishers.size >= 2, `id ${q.id} must have at least 2 distinct publishers, found: ${Array.from(publishers).join(', ')}`);
+      for (const src of q.sources) {
+        const priorId = sourceUrlsByQuestion.get(src.url);
+        assert.ok(!priorId, `Questions ${priorId} and ${q.id} must not share source URL: ${src.url}`);
+        sourceUrlsByQuestion.set(src.url, q.id);
+      }
+    }
+  });
+
+  await t.test('source checks match every question source', () => {
+    const checks = JSON.parse(fs.readFileSync(sourceChecksPath, 'utf8'));
+    const expected = questions.flatMap((q) => q.sources.map((source) => `${q.id}\n${source.url}`)).sort();
+    const actual = checks.map((check) => `${check.id}\n${check.url}`).sort();
+    assert.deepEqual(actual, expected, 'source-checks.json must exactly cover question sources');
+    for (const check of checks) {
+      assert.ok(['auto', 'manual'].includes(check.method ?? 'auto'),
+        `${check.id} method must be auto or manual`);
+      // A single short keyword can match site-wide menus (e.g. a "popular items" sidebar),
+      // so every source needs at least two keywords.
+      assert.ok(Array.isArray(check.keywords) && check.keywords.length >= 2,
+        `${check.id} must have at least two verification keywords: ${check.url}`);
+      assert.ok(check.titleIncludes === undefined || (typeof check.titleIncludes === 'string' && check.titleIncludes.trim()),
+        `${check.id} titleIncludes must be a non-empty string when present`);
+      assert.ok(check.keywords.every((word) => typeof word === 'string' && word.trim()),
+        `${check.id} keywords must be non-empty strings`);
+    }
+    for (const q of questions) {
+      const questionChecks = checks.filter((check) => check.id === q.id);
+      assert.ok(questionChecks.some((check) => (check.method ?? 'auto') === 'auto'),
+        `${q.id} must have at least one automatically checked source`);
+      assert.ok(questionChecks.filter((check) => check.method === 'manual').length <= 1,
+        `${q.id} may have at most one manual source`);
     }
   });
 
