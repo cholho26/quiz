@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "kh-001",
+    "category": "한국사",
+    "question": "훈민정음을 창제하여 1446년에 반포한 조선의 제4대 국왕은?",
+    "choices": [
+      "정종",
+      "세종",
+      "단종",
+      "세조"
+    ],
+    "answer": 1,
+    "explanation": "세종대왕은 1443년에 훈민정음을 창제하고 1446년에 반포하였다.",
+    "sources": [
+      {
+        "title": "훈민정음",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065675"
+      },
+      {
+        "title": "훈민정음 반포",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_024_0040_0010_0010"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-002",
+    "category": "한국사",
+    "question": "조선 시대 통치의 기본이 된 통일 법전으로, 세조 때 편찬을 시작하여 1485년(성종 16년)에 완성·반포된 법전은?",
+    "choices": [
+      "경국대전",
+      "대전회통",
+      "속대전",
+      "경제육전"
+    ],
+    "answer": 0,
+    "explanation": "경국대전은 조선의 기본 통치 규범을 담은 법전으로 성종 대에 완성되어 반포되었다.",
+    "sources": [
+      {
+        "title": "경국대전",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0002882"
+      },
+      {
+        "title": "경국대전",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=151900&ccbaCncl=N&ccbaCpno=1121115190000"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-003",
+    "category": "한국사",
+    "question": "정유재란 때인 1597년 이순신 장군이 13척의 전선으로 130여 척의 왜선을 격파한 해전은?",
+    "choices": [
+      "한산도대첩",
+      "노량해전",
+      "명량해전",
+      "옥포해전"
+    ],
+    "answer": 2,
+    "explanation": "명량해전은 1597년 9월 명량(울돌목)에서 13척의 배로 왜적 함대를 대파한 전투이다.",
+    "sources": [
+      {
+        "title": "명량대첩",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018390"
+      },
+      {
+        "title": "난중일기",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=007600&ccbaCncl=N&ccbaCpno=1123400760000"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-004",
+    "category": "한국사",
+    "question": "676년 기벌포 전투에서 당나라 군대를 격퇴하고 삼국 통일을 완성한 신라의 제30대 왕은?",
+    "choices": [
+      "태종무열왕",
+      "진흥왕",
+      "신문왕",
+      "문무왕"
+    ],
+    "answer": 3,
+    "explanation": "문무왕은 백제와 고구려를 멸망시키고 나당전쟁을 승리로 이끌어 삼국 통일을 완성하였다.",
+    "sources": [
+      {
+        "title": "문무왕",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019623"
+      },
+      {
+        "title": "기벌포 전투와 삼국 통일",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_007_0020_0020_0020"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-005",
+    "category": "한국사",
+    "question": "조선 후기 붕당 간의 대립을 완화하고 왕권을 강화하기 위해 탕평책을 강력하게 추진한 제21대 왕은?",
+    "choices": [
+      "영조",
+      "숙종",
+      "순조",
+      "철종"
+    ],
+    "answer": 0,
+    "explanation": "영조는 즉위 직후 탕평의 교서를 내리고 탕평비를 건립하며 탕평책을 적극 추진하였다.",
+    "sources": [
+      {
+        "title": "영조",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0037672"
+      },
+      {
+        "title": "탕평비",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=21&ccbaAsno=003200&ccbaCncl=N&ccbaCpno=2111100320000"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-006",
+    "category": "한국사",
+    "question": "698년 고구려 유민과 말갈족을 규합하여 동모산 기슭에서 발해(진국)를 건국한 인물은?",
+    "choices": [
+      "을지문덕",
+      "대조영",
+      "장보고",
+      "궁예"
+    ],
+    "answer": 1,
+    "explanation": "대조영은 고구려 멸망 후 유민을 이끌고 발해를 건국하여 남북국 시대를 열었다.",
+    "sources": [
+      {
+        "title": "대조영",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0014769"
+      },
+      {
+        "title": "발해사",
+        "publisher": "동북아역사재단",
+        "url": "https://www.nahf.or.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-007",
+    "category": "한국사",
+    "question": "고려를 건국한 태조 왕건이 후대 왕들이 지켜야 할 통치 지침과 가르침으로 남긴 10가지 유훈은?",
+    "choices": [
+      "시무 28조",
+      "십훈제",
+      "훈요 10조",
+      "정계총서"
+    ],
+    "answer": 2,
+    "explanation": "훈요 10조는 태조 왕건이 서거 직전 박술희에게 전한 후대 왕들을 위한 유훈이다.",
+    "sources": [
+      {
+        "title": "훈요십조",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065799"
+      },
+      {
+        "title": "훈요 10조",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_012_0020_0010_0010"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-008",
+    "category": "한국사",
+    "question": "일제의 무단통치에 저항하여 한반도 전역에서 일어난 민족 최대 규모의 비폭력 만세 운동인 3·1 운동이 일어난 해는?",
+    "choices": [
+      "1905년",
+      "1910년",
+      "1926년",
+      "1919년"
+    ],
+    "answer": 3,
+    "explanation": "3·1 만세 운동은 1919년 3월 1일 독립선언서를 발표하며 시작되었다.",
+    "sources": [
+      {
+        "title": "3·1운동",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026645"
+      },
+      {
+        "title": "3·1독립선언서",
+        "publisher": "국가기록원",
+        "url": "https://www.archives.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-009",
+    "category": "한국사",
+    "question": "1971년 충남 공주에서 도굴되지 않은 채 완전한 상태로 발굴된 백제 제25대 왕의 무덤은?",
+    "choices": [
+      "무령왕릉",
+      "황남대총",
+      "천마총",
+      "장군총"
+    ],
+    "answer": 0,
+    "explanation": "무령왕릉은 묘지석이 출토되어 삼국 시대 왕릉 중 피장자가 정확히 확인된 유일한 왕릉이다.",
+    "sources": [
+      {
+        "title": "무령왕릉",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=13&ccbaAsno=001300&ccbaCncl=N&ccbaCpno=2133400130000"
+      },
+      {
+        "title": "무령왕릉",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019315"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "kh-010",
+    "category": "한국사",
+    "question": "조선 세종 때 장영실 등이 제작하여 국가 표준 시계로 삼았던 자동 시보 장치가 달린 물시계는?",
+    "choices": [
+      "앙부일구",
+      "자격루",
+      "혼천의",
+      "측우기"
+    ],
+    "answer": 1,
+    "explanation": "자격루는 1434년 세종 대에 장영실, 김빈 등이 제작한 자동 물시계이다.",
+    "sources": [
+      {
+        "title": "자격루",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047863"
+      },
+      {
+        "title": "창경궁 자격루",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=022900&ccbaCncl=N&ccbaCpno=1121102290000"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-001",
+    "category": "과학",
+    "question": "산소 원자 1개와 수소 원자 2개가 화학 결합하여 이루어진 물의 화학식은?",
+    "choices": [
+      "CO2",
+      "NaCl",
+      "H2O",
+      "CH4"
+    ],
+    "answer": 2,
+    "explanation": "물은 수소(H) 2개와 산소(O) 1개로 구성되어 화학식은 H2O이다.",
+    "sources": [
+      {
+        "title": "Water Molecule",
+        "publisher": "PubChem (NIH/NLM)",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/"
+      },
+      {
+        "title": "Water Science School",
+        "publisher": "USGS (미국지질조사국)",
+        "url": "https://www.usgs.gov/special-topics/water-science-school"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-002",
+    "category": "과학",
+    "question": "태양계의 8개 행성 중 질량과 크기(반경)가 가장 큰 행성은?",
+    "choices": [
+      "금성",
+      "화성",
+      "토성",
+      "목성"
+    ],
+    "answer": 3,
+    "explanation": "목성은 태양계에서 부피와 질량이 가장 큰 거대 가스 행성이다.",
+    "sources": [
+      {
+        "title": "Jupiter Overview",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/jupiter/"
+      },
+      {
+        "title": "행성 정보 목성",
+        "publisher": "한국천문연구원",
+        "url": "https://www.kasi.re.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-003",
+    "category": "과학",
+    "question": "녹색 식물이 빛에너지를 이용하여 이산화탄소와 물로부터 유기물(포도당)을 합성하는 과정은?",
+    "choices": [
+      "광합성",
+      "세포호흡",
+      "증산작용",
+      "발효"
+    ],
+    "answer": 0,
+    "explanation": "광합성은 엽록체에서 빛에너지를 이용해 이산화탄소와 물을 포도당과 산소로 전환하는 과정이다.",
+    "sources": [
+      {
+        "title": "광합성",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0005232"
+      },
+      {
+        "title": "광합성 기초",
+        "publisher": "사이언스올",
+        "url": "https://www.scienceall.com/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-004",
+    "category": "과학",
+    "question": "원자를 구성하는 소립자 중 음(-)의 전하를 띠며 원자핵 주위를 도는 입자는?",
+    "choices": [
+      "양성자",
+      "전자",
+      "중성자",
+      "광자"
+    ],
+    "answer": 1,
+    "explanation": "전자는 음전하(-1e)를 가진 기본 입자로 원자핵 주위 궤도에 분포한다.",
+    "sources": [
+      {
+        "title": "물리학백과 전자",
+        "publisher": "한국물리학회",
+        "url": "https://www.kps.or.kr/"
+      },
+      {
+        "title": "물질과 원자 구조",
+        "publisher": "국립중앙과학관",
+        "url": "https://www.science.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-005",
+    "category": "과학",
+    "question": "표준 대기압(1기압)에서 순수한 물이 얼어 얼음으로 상변화하는 어는점 온도는?",
+    "choices": [
+      "-10℃",
+      "4℃",
+      "0℃",
+      "100℃"
+    ],
+    "answer": 2,
+    "explanation": "1기압 조건에서 순수한 물의 빙점(어는점)은 섭씨 0도이다.",
+    "sources": [
+      {
+        "title": "온도 표준",
+        "publisher": "한국표준과학연구원",
+        "url": "https://www.kriss.re.kr/"
+      },
+      {
+        "title": "SI Base Units",
+        "publisher": "NIST (미국국립표준기술원)",
+        "url": "https://www.nist.gov/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-006",
+    "category": "과학",
+    "question": "지구 대기(공기)의 부피 중 약 78%를 차지하며 가장 많은 비율로 존재하는 기체는?",
+    "choices": [
+      "산소",
+      "이산화탄소",
+      "아르곤",
+      "질소"
+    ],
+    "answer": 3,
+    "explanation": "지구 대기는 부피비로 질소 약 78%, 산소 약 21%, 아르곤 약 0.93% 등으로 구성된다.",
+    "sources": [
+      {
+        "title": "대기 조성과 기후",
+        "publisher": "기상청",
+        "url": "https://www.kma.go.kr/"
+      },
+      {
+        "title": "Earth Atmosphere",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-007",
+    "category": "과학",
+    "question": "질량을 가진 모든 물체 사이에 서로 끌어당기는 힘이 작용한다는 '만유인력의 법칙'을 발표한 과학자는?",
+    "choices": [
+      "아이작 뉴턴",
+      "갈릴레오 갈릴레이",
+      "알베르트 아인슈타인",
+      "요하네스 케플러"
+    ],
+    "answer": 0,
+    "explanation": "아이작 뉴턴은 1687년 『프린키피아』에서 만유인력의 법칙과 운동 방정식을 정립하였다.",
+    "sources": [
+      {
+        "title": "Isaac Newton Archive",
+        "publisher": "영국 왕립학회 (The Royal Society)",
+        "url": "https://royalsociety.org/"
+      },
+      {
+        "title": "뉴턴의 운동과 중력 법칙",
+        "publisher": "국립중앙과학관",
+        "url": "https://www.science.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-008",
+    "category": "과학",
+    "question": "인체에서 수축과 이완 운동을 통해 온몸으로 혈액을 순환시키는 펌프 역할을 하는 장기는?",
+    "choices": [
+      "간",
+      "심장",
+      "폐",
+      "신장"
+    ],
+    "answer": 1,
+    "explanation": "심장은 근육질의 펌프 기관으로 온몸에 산소와 영양분을 실은 혈액을 공급한다.",
+    "sources": [
+      {
+        "title": "심혈관 건강 정보",
+        "publisher": "국립보건연구원",
+        "url": "https://nih.go.kr/"
+      },
+      {
+        "title": "심장의 구조와 기능",
+        "publisher": "서울대학교병원 의학정보",
+        "url": "https://www.snuh.org/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-009",
+    "category": "과학",
+    "question": "음파(소리)는 물질의 진동을 통해 전달되는 역학적 파동이다. 따라서 소리가 전혀 전파될 수 없는 곳은?",
+    "choices": [
+      "물속",
+      "공기 중",
+      "진공",
+      "철제 막대 내부"
+    ],
+    "answer": 2,
+    "explanation": "소리는 매질의 진동으로 전파되므로 물질이 전혀 없는 진공 상태에서는 전파되지 않는다.",
+    "sources": [
+      {
+        "title": "음파와 파동",
+        "publisher": "한국물리학회",
+        "url": "https://www.kps.or.kr/"
+      },
+      {
+        "title": "Sound in Space",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "sc-010",
+    "category": "과학",
+    "question": "모든 생물의 세포 핵 안에서 생명 활동과 유전 형질을 결정하는 유전 정보를 담고 있는 핵산 물질은?",
+    "choices": [
+      "ATP",
+      "포도당",
+      "녹말",
+      "DNA"
+    ],
+    "answer": 3,
+    "explanation": "DNA(디옥시리보핵산)는 생물의 유전 정보를 이중 나선 구조로 저장하는 고분자 물질이다.",
+    "sources": [
+      {
+        "title": "Deoxyribonucleic Acid (DNA)",
+        "publisher": "NHGRI (미국국립인간유전체연구소)",
+        "url": "https://www.genome.gov/"
+      },
+      {
+        "title": "유전체 정보",
+        "publisher": "질병관리청",
+        "url": "https://www.kdca.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-001",
+    "category": "지리",
+    "question": "대한민국(남한) 영토 내에서 가장 높은 산으로 제주도 중심부에 위치한 높이 1,947m의 산은?",
+    "choices": [
+      "한라산",
+      "지리산",
+      "설악산",
+      "덕유산"
+    ],
+    "answer": 0,
+    "explanation": "제주도 한라산은 해발 1,947m로 남한에서 가장 높은 산이자 화산섬의 중심축이다.",
+    "sources": [
+      {
+        "title": "한라산천연보호구역",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=018200&ccbaCncl=N&ccbaCpno=1165001820000"
+      },
+      {
+        "title": "한라산국립공원",
+        "publisher": "국립공원공단",
+        "url": "https://www.knps.or.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-002",
+    "category": "지리",
+    "question": "지구 표면적의 약 3분의 1을 차지하며 5대양 중 가장 넓은 면적과 깊이를 가진 대양은?",
+    "choices": [
+      "대서양",
+      "태평양",
+      "인도양",
+      "북극해"
+    ],
+    "answer": 1,
+    "explanation": "태평양은 면적이 약 1억 6천만 ㎢에 달하여 지구상의 모든 대양 중 가장 넓다.",
+    "sources": [
+      {
+        "title": "Pacific Ocean Science",
+        "publisher": "NOAA (미국해양대기청)",
+        "url": "https://oceanservice.noaa.gov/"
+      },
+      {
+        "title": "해양정보서비스 태평양",
+        "publisher": "국립해양조사원",
+        "url": "https://www.khoa.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-003",
+    "category": "지리",
+    "question": "유라시아 대륙 북부에 걸쳐 있으며, 전 세계 국가 중 영토 면적이 가장 넓은 국가는?",
+    "choices": [
+      "캐나다",
+      "미국",
+      "러시아",
+      "중국"
+    ],
+    "answer": 2,
+    "explanation": "러시아는 국토 면적이 약 1,709만 ㎢로 전 세계에서 영토가 가장 넓은 국가이다.",
+    "sources": [
+      {
+        "title": "러시아 국가정보",
+        "publisher": "국가통계포털",
+        "url": "https://kosis.kr/"
+      },
+      {
+        "title": "The World Factbook",
+        "publisher": "CIA",
+        "url": "https://www.cia.gov/the-world-factbook/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-004",
+    "category": "지리",
+    "question": "아프리카 대륙 동북부를 관류하여 지중해로 흘러드는 세계 최장급 하천은?",
+    "choices": [
+      "아마존강",
+      "양쯔강",
+      "미시시피강",
+      "나일강"
+    ],
+    "answer": 3,
+    "explanation": "나일강은 총길이 약 6,650km로 아프리카 동북부를 흘러 지중해로 유입된다.",
+    "sources": [
+      {
+        "title": "Nile River Basin",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      },
+      {
+        "title": "세계유산 나일강 유역",
+        "publisher": "유네스코한국위원회",
+        "url": "https://heritage.unesco.or.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-005",
+    "category": "지리",
+    "question": "오스트레일리아(호주) 연방의 행정 수도에 해당하는 계획도시는?",
+    "choices": [
+      "캔버라",
+      "시드니",
+      "멜버른",
+      "브리즈번"
+    ],
+    "answer": 0,
+    "explanation": "오스트레일리아의 수도는 캔버라로, 시드니와 멜버른 간의 절충안으로 건설된 계획도시이다.",
+    "sources": [
+      {
+        "title": "호주 연방정부 개관",
+        "publisher": "Australian Government",
+        "url": "https://www.australia.gov.au/"
+      },
+      {
+        "title": "호주 국가 기본정보",
+        "publisher": "대한민국 정책브리핑",
+        "url": "https://www.korea.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-006",
+    "category": "지리",
+    "question": "남아메리카 대륙의 태평양 연안을 따라 남북으로 약 7,000km 이상 뻗어 있는 세계 최장의 육상 산맥은?",
+    "choices": [
+      "로키산맥",
+      "안데스산맥",
+      "히말라야산맥",
+      "알프스산맥"
+    ],
+    "answer": 1,
+    "explanation": "안데스산맥은 남아메리카 서부를 따라 남북으로 길게 뻗은 세계에서 가장 긴 육상 산맥이다.",
+    "sources": [
+      {
+        "title": "Andes Mountain Geology",
+        "publisher": "USGS (미국지질조사국)",
+        "url": "https://www.usgs.gov/"
+      },
+      {
+        "title": "Andes Range Earth View",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-007",
+    "category": "지리",
+    "question": "유럽 대륙과 아시아 대륙의 전통적인 자연 지리적 경계를 이루는 러시아의 남북 방향 산맥은?",
+    "choices": [
+      "피레네산맥",
+      "코카서스산맥",
+      "우랄산맥",
+      "스칸디나비아산맥"
+    ],
+    "answer": 2,
+    "explanation": "우랄산맥은 북극해 방면에서 카자흐스탄 북부까지 뻗어 유럽과 아시아를 구분하는 경계가 된다.",
+    "sources": [
+      {
+        "title": "Ural Mountains Features",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      },
+      {
+        "title": "세계지리지명 우랄산맥",
+        "publisher": "국토지리정보원",
+        "url": "https://www.ngii.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-008",
+    "category": "지리",
+    "question": "아프리카 대륙 북부의 대부분을 차지하며 세계에서 면적이 가장 넓은 모래·암석 건조 사막은?",
+    "choices": [
+      "고비사막",
+      "칼라하리사막",
+      "아타카마사막",
+      "사하라사막"
+    ],
+    "answer": 3,
+    "explanation": "사하라사막은 면적이 약 900만 ㎢에 달하는 아프리카 북부의 세계 최대 온난 사막이다.",
+    "sources": [
+      {
+        "title": "Sahara Dust Dynamics",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      },
+      {
+        "title": "사막화와 기상현상",
+        "publisher": "기상청",
+        "url": "https://www.kma.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-009",
+    "category": "지리",
+    "question": "대한민국 동해의 최동단에 위치하며 동도와 서도를 비롯한 바위섬들로 이루어진 대한민국의 고유 영토는?",
+    "choices": [
+      "독도",
+      "울릉도",
+      "마라도",
+      "백령도"
+    ],
+    "answer": 0,
+    "explanation": "독도는 대한민국 가장 동쪽에 위치한 섬으로 천연기념물(천연보호구역)로 지정되어 있다.",
+    "sources": [
+      {
+        "title": "독도 천연보호구역",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=16&ccbaAsno=033600&ccbaCncl=N&ccbaCpno=1164703360000"
+      },
+      {
+        "title": "우리 영토 독도",
+        "publisher": "대한민국 정책브리핑",
+        "url": "https://www.korea.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "ge-010",
+    "category": "지리",
+    "question": "세계 최고봉인 에베레스트산(해발 8,848.86m)이 속해 있는 아시아의 거대한 산맥은?",
+    "choices": [
+      "알프스산맥",
+      "히말라야산맥",
+      "아틀라스산맥",
+      "톈산산맥"
+    ],
+    "answer": 1,
+    "explanation": "히말라야산맥은 인도판과 유라시아판의 충돌로 형성된 거대 산맥으로 에베레스트산을 품고 있다.",
+    "sources": [
+      {
+        "title": "Mount Everest Topography",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/"
+      },
+      {
+        "title": "세계지리지명 히말라야",
+        "publisher": "국토지리정보원",
+        "url": "https://www.ngii.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-001",
+    "category": "일반상식",
+    "question": "근대 올림픽의 상징인 오륜기에 서로 연결되어 그려진 고리의 총개수는?",
+    "choices": [
+      "3개",
+      "4개",
+      "5개",
+      "6개"
+    ],
+    "answer": 2,
+    "explanation": "올림픽 오륜기는 세계 5대륙의 화합을 상징하는 5개의 고리로 되어 있다.",
+    "sources": [
+      {
+        "title": "올림픽 헌장과 오륜",
+        "publisher": "대한체육회",
+        "url": "https://www.sports.or.kr/"
+      },
+      {
+        "title": "표준국어대사전 오륜기",
+        "publisher": "국립국어원",
+        "url": "https://stdict.korean.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-002",
+    "category": "일반상식",
+    "question": "대한민국에서 유일하게 법정 화폐인 한국은행권을 발행할 수 있는 독점적 권한을 가진 중앙은행은?",
+    "choices": [
+      "국민은행",
+      "한국수출입은행",
+      "KDB산업은행",
+      "한국은행"
+    ],
+    "answer": 3,
+    "explanation": "한국은행은 대한민국 중앙은행으로서 화폐(은행권 및 주화)의 발행 권한을 독점적으로 가진다.",
+    "sources": [
+      {
+        "title": "화폐발행 및 중앙은행의 기능",
+        "publisher": "한국은행",
+        "url": "https://www.bok.or.kr/"
+      },
+      {
+        "title": "한국은행법",
+        "publisher": "법제처 국가법령정보센터",
+        "url": "https://www.law.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-003",
+    "category": "일반상식",
+    "question": "대한민국 헌법상 삼권분립 체계에서 국가의 법률을 제정하는 권한(입법권)을 가진 헌법 기관은?",
+    "choices": [
+      "국회",
+      "대법원",
+      "행정부",
+      "헌법재판소"
+    ],
+    "answer": 0,
+    "explanation": "대한민국 헌법 제40조는 '입법권은 국회에 속한다'라고 규정하고 있다.",
+    "sources": [
+      {
+        "title": "대한민국 헌법",
+        "publisher": "법제처 국가법령정보센터",
+        "url": "https://www.law.go.kr/"
+      },
+      {
+        "title": "국회의 권한과 입법 절차",
+        "publisher": "대한민국 국회",
+        "url": "https://www.assembly.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-004",
+    "category": "일반상식",
+    "question": "매년 4월 22일, 환경 오염 문제의 심각성을 알리고 지구 환경을 보호하기 위해 제정된 국제 기념일은?",
+    "choices": [
+      "세계 물의 날",
+      "지구의 날",
+      "세계 환경의 날",
+      "바다의 날"
+    ],
+    "answer": 1,
+    "explanation": "지구의 날은 1970년 4월 22일 처음 시작된 이후 전 세계적인 민간 환경 기념일로 정착되었다.",
+    "sources": [
+      {
+        "title": "Earth Day Information",
+        "publisher": "EPA (미국환경보호청)",
+        "url": "https://www.epa.gov/"
+      },
+      {
+        "title": "지구의 날 환경 캠페인",
+        "publisher": "한국환경공단",
+        "url": "https://www.keco.or.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-005",
+    "category": "일반상식",
+    "question": "전 세계 평화와 안전 보장을 위해 설립된 국제기구인 국제연합(UN)의 본부 건물이 위치한 미국 도시는?",
+    "choices": [
+      "워싱턴 D.C.",
+      "샌프란시스코",
+      "뉴욕",
+      "로스앤젤레스"
+    ],
+    "answer": 2,
+    "explanation": "국제연합(UN) 본부는 미국 뉴욕시 맨해튼 이스트강 변에 위치해 있다.",
+    "sources": [
+      {
+        "title": "UN Headquarters Visit",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/"
+      },
+      {
+        "title": "국제기구 UN 소개",
+        "publisher": "대한민국 정책브리핑",
+        "url": "https://www.korea.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-006",
+    "category": "일반상식",
+    "question": "노벨 평화상·과학상 등을 제정한 스웨덴의 화학자이자 발명가 알프레드 노벨이 발명한 고성능 폭약은?",
+    "choices": [
+      "증기기관",
+      "나침반",
+      "페니실린",
+      "다이너마이트"
+    ],
+    "answer": 3,
+    "explanation": "알프레드 노벨은 1867년 규조토에 니트로글리세린을 흡수시켜 안전하게 다룰 수 있는 다이너마이트를 발명하였다.",
+    "sources": [
+      {
+        "title": "Alfred Nobel Life and Inventions",
+        "publisher": "The Nobel Prize",
+        "url": "https://www.nobelprize.org/"
+      },
+      {
+        "title": "노벨과 발명의 역사",
+        "publisher": "국립중앙과학관",
+        "url": "https://www.science.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-007",
+    "category": "일반상식",
+    "question": "조선 태조부터 철종까지 472년간의 역사를 연월일 순서로 기록하여 유네스코 세계기록유산으로 등재된 역사서는?",
+    "choices": [
+      "조선왕조실록",
+      "삼국유사",
+      "동국통감",
+      "고려사"
+    ],
+    "answer": 0,
+    "explanation": "조선왕조실록은 조선 왕조의 역사를 편년체로 기록한 방대한 실록으로 1997년 세계기록유산에 등재되었다.",
+    "sources": [
+      {
+        "title": "조선왕조실록",
+        "publisher": "국가유산청 국가유산포털",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?culPageNo=1&region=1&searchCondition=null&searchCondition2=null&ccbaKdcd=12&ccbaAsno=015100&ccbaCncl=N&ccbaCpno=1121101510000"
+      },
+      {
+        "title": "조선왕조실록",
+        "publisher": "한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0052163"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-008",
+    "category": "일반상식",
+    "question": "국제축구연맹(FIFA) 경기 규칙에 규정된 정식 축구 경기에서 한 팀의 선발 출전 경기자 수는 골키퍼를 포함하여 몇 명인가?",
+    "choices": [
+      "9명",
+      "11명",
+      "12명",
+      "15명"
+    ],
+    "answer": 1,
+    "explanation": "정식 축구 경기는 골키퍼 1명을 포함하여 양 팀 각 11명씩의 선수로 진행된다.",
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game Law 3",
+        "publisher": "IFAB (국제축구평의회)",
+        "url": "https://www.theifab.com/"
+      },
+      {
+        "title": "축구 경기 규칙 안내",
+        "publisher": "대한축구협회 (KFA)",
+        "url": "https://www.kfa.or.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-009",
+    "category": "일반상식",
+    "question": "컴퓨터 시스템의 중추로서 프로그램 명령어를 해석하고 산술 및 논리 연산을 수행하는 핵심 장치(중앙처리장치)는?",
+    "choices": [
+      "RAM",
+      "SSD",
+      "CPU",
+      "GPU"
+    ],
+    "answer": 2,
+    "explanation": "CPU(Central Processing Unit, 중앙처리장치)는 컴퓨터의 두뇌 역할을 하는 기본 연산 제어 장치이다.",
+    "sources": [
+      {
+        "title": "정보통신용어사전 중앙처리장치",
+        "publisher": "한국정보통신기술협회 (TTA)",
+        "url": "https://terms.tta.or.kr/"
+      },
+      {
+        "title": "Computer Security Resource Center Glossary",
+        "publisher": "NIST (미국국립표준기술원)",
+        "url": "https://csrc.nist.gov/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "gk-010",
+    "category": "일반상식",
+    "question": "인류의 건강 증진과 공중보건 문제 해결을 목표로 활동하는 유엔(UN) 산하 전문기구인 세계보건기구의 영문 약칭은?",
+    "choices": [
+      "WTO",
+      "IMF",
+      "OECD",
+      "WHO"
+    ],
+    "answer": 3,
+    "explanation": "세계보건기구(World Health Organization)의 공식 영문 약칭은 WHO이다.",
+    "sources": [
+      {
+        "title": "About WHO",
+        "publisher": "World Health Organization (WHO)",
+        "url": "https://www.who.int/"
+      },
+      {
+        "title": "국제보건기구 정보",
+        "publisher": "대한민국 보건복지부",
+        "url": "https://www.mohw.go.kr/"
+      }
+    ],
+    "verifiedAt": "2026-11-21"
+  }
+]
