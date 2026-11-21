@@ -18,8 +18,8 @@ export function prepareQuestion(question, random = Math.random) {
 
 export function buildQuiz(questions, category = '전체', random = Math.random) {
   const selected = category === '전체'
-    ? CATEGORIES.flatMap((name) => shuffle(questions.filter((question) => question.category === name), random))
-    : shuffle(questions.filter((question) => question.category === category), random);
+    ? CATEGORIES.flatMap((name) => shuffle(questions.filter((question) => question.category === name), random).slice(0, 10))
+    : shuffle(questions.filter((question) => question.category === category), random).slice(0, 10);
   return selected.map((question) => prepareQuestion(question, random));
 }
 

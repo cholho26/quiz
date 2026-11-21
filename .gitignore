@@ -1,3 +1,4 @@
 orchestra/runs/
 __pycache__/
 *.pyc
+trivia/admin.local.json

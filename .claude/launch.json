@@ -10,7 +10,7 @@
     {
       "name": "trivia",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "trivia"],
+      "runtimeArgs": ["trivia/server.py"],
       "port": 8000
     }
   ]

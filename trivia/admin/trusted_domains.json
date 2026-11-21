@@ -1,0 +1,7 @@
+{
+  "suffixes": [],
+  "domains": [
+    "airandspace.si.edu", "constitution.assembly.go.kr", "contents.history.go.kr", "csrc.nist.gov", "encykorea.aks.ac.kr", "lod.nal.usda.gov", "m.korea.kr", "medlineplus.gov", "oceanexplorer.noaa.gov", "olympics.com", "pubs.usgs.gov", "pwg.gsfc.nasa.gov", "scied.ucar.edu", "science.nasa.gov", "technav.ieee.org", "theme.archives.go.kr", "webbook.nist.gov", "webzine.kps.or.kr", "www.aps.org", "www.bok.or.kr", "www.ccourt.go.kr", "www.cdc.gov", "www.ebi.ac.uk", "www.eea.europa.eu", "www.energy.gov", "www.epa.gov", "www.esa.int", "www.genome.gov", "www.jeju.go.kr", "www.korea.kr", "www.kriss.re.kr", "www.mofa.go.kr", "www.nasa.gov", "www.nca.gov.au", "www.nhlbi.nih.gov", "www.nist.gov", "www.nobelprize.org", "www.sciencehistory.org", "www.studyaustralia.gov.au", "www.thefa.com", "www.theifab.com", "www.un.org", "www.who.int"
+  ],
+  "denied": ["wikipedia.org", "namu.wiki", "blog.naver.com", "tistory.com", "kin.naver.com"]
+}

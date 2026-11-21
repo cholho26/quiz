@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>문항 관리자 · 상식 한 판</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <main class="shell admin-shell">
+    <section class="card" aria-labelledby="admin-title">
+      <p class="eyebrow">상식 한 판 관리</p>
+      <h1 id="admin-title">문항 관리자</h1>
+      <p class="intro">문항과 출처를 확인한 뒤 퀴즈에 추가합니다.</p>
+      <form id="login-form" class="admin-login">
+        <label for="password">관리자 비밀번호</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary full" type="submit">로그인</button>
+      </form>
+      <div id="editor" hidden>
+        <div class="admin-heading"><p id="category-counts" class="category-counts"></p><button id="logout" class="secondary" type="button">로그아웃</button></div>
+        <form id="question-form">
+          <label for="category">카테고리</label>
+          <select id="category" required>
+            <option>한국사</option><option>과학</option><option>지리</option><option>일반상식</option>
+          </select>
+          <label for="question">문제</label><textarea id="question" rows="3" required></textarea>
+          <fieldset><legend>보기와 정답</legend><div id="choice-fields"></div></fieldset>
+          <label for="explanation">해설</label><textarea id="explanation" rows="3" required></textarea>
+          <fieldset><legend>출처</legend><div id="sources"></div><button id="add-source" class="secondary full" type="button">출처 추가</button></fieldset>
+          <div class="admin-actions"><button id="check-button" class="secondary" type="button">검사만 하기</button><button class="primary" type="submit">검사 후 추가</button></div>
+        </form>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="results" class="validation-results" aria-live="polite"></ul>
+      <a class="admin-back" href="index.html">퀴즈로 돌아가기</a>
+    </section>
+  </main>
+</body>
+</html>

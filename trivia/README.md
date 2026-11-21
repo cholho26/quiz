@@ -1,22 +1,26 @@
 # 상식 퀴즈
 
-정적 파일로 실행하는 한국어 퀴즈입니다. 별도 서버 코드나 외부 라이브러리는 사용하지 않습니다.
+파이썬 표준 라이브러리 기반의 한국어 퀴즈입니다. 일반 플레이에는 서버가 정적 파일과 문제 데이터를 제공하며, 관리자 화면에서는 문항을 추가할 수 있습니다.
 
 ## 실행 방법
 
-`trivia/index.html`을 브라우저에서 열거나 저장소 루트에서 `python -m http.server`를 실행한 뒤 `/trivia/`로 접속합니다. 브라우저의 보안 정책에 따라 ES 모듈과 문제 JSON을 불러오려면 정적 서버가 필요할 수 있습니다.
+저장소 루트에서 `python trivia/server.py`를 실행하고 <http://127.0.0.1:8000/>에 접속합니다. 포트는 `python trivia/server.py 8080`처럼 지정할 수 있습니다. 서버는 로컬 컴퓨터의 `127.0.0.1`에서만 수신합니다.
 
 화면 흐름은 인트로의 "입장하기" → 닉네임·카테고리 선택 → 퀴즈 → 결과 또는 순위표입니다. 결과와 순위표에서 처음 화면으로 돌아가면 닉네임·카테고리 선택 화면이 열립니다.
 
 ## 테스트 방법
 
-저장소 루트에서 `node --test trivia/tests/`를 실행합니다. Node 내장 테스트 러너로 문제 데이터, 게임·점수 규칙, 순위 저장과 정렬을 확인합니다.
+관리자 비밀번호를 설정하려면 `trivia/admin.local.example.json`을 참고해 `trivia/admin.local.json`을 만들고 `password` 값을 지정합니다. 실제 설정 파일은 Git에서 제외됩니다. 서버를 실행한 뒤 <http://127.0.0.1:8000/admin.html>에서 로그인할 수 있습니다. 관리자 페이지에서 카테고리, 문제, 보기·정답, 해설, 출처와 본문 확인 키워드를 입력한 뒤 먼저 검사하거나 검사와 함께 저장합니다. 출처 확인은 입력한 공개 HTTPS 페이지에 요청을 보내므로 인터넷 연결이 필요합니다.
+
+저장소 루트에서 `node --test trivia/tests/`로 JavaScript 테스트를, `python -m unittest discover -s trivia/tests_py`로 파이썬 검증기와 API 테스트를 실행합니다.
 
 출처 목록과 자동 점검 결과는 `trivia/data/SOURCES.md`, `trivia/data/source-checks.json`에 있습니다. 출처 URL 자동 확인은 저장소 루트에서 `node trivia/tools/verify-sources.js`로 실행합니다.
 
 ## 폴더 구조
 
-- `index.html`, `css/style.css`: 화면과 스타일
+- `index.html`, `css/style.css`: 퀴즈 화면과 스타일
+- `admin.html`, `js/admin.js`, `css/admin.css`: 로컬 관리자 화면
+- `server.py`, `admin/`: 로컬 HTTP 서버, 관리자 API와 출처 검증
 - `js/app.js`: 화면 전환과 입력 처리
 - `js/game.js`, `js/timer.js`: 게임 점수·문제 구성과 타이머
 - `js/leaderboard.js`: 브라우저 순위 기록 저장, 검증, 정렬
@@ -28,7 +32,7 @@
 
 | # | 완료 기준 | 확인 방법 | 결과 |
 |---|---|---|---|
-| 1 | 카테고리별 10문제 | `category mode selects exactly ten questions from that category` | 통과 |
+| 1 | 카테고리별 최대 10문제 | `category mode selects exactly ten questions from that category` | 테스트 |
 | 2 | 전체 도전 40문제, 카테고리별 10개 | `full challenge has forty questions in category order, ten each` | 통과 |
 | 3 | 보기 4개, 정답 하나 | `questions.test.js` 데이터 검증 | 통과 |
 | 4 | 30초 타이머와 시간 초과 처리 | `timer.test.js`; 브라우저에서 30초 대기 → "시간 초과"·정답 표시, 10초 이하 경고 색 확인 | 통과 |
@@ -41,4 +45,4 @@
 | 11 | 점수 경계값 검증 | `scoring uses floored remaining seconds and awards no points for misses or timeouts` | 통과 |
 | 12 | 출처 신뢰성 사람 검토 | 오퍼레이터가 2026-11-21 브라우저·스크립트로 80개 출처 확인, `node trivia/tools/verify-sources.js` 80/80 | 검토 완료 보고 |
 
-브라우저 수동 점검(오퍼레이터, 2026-11-21): 카테고리 한 판·전체 도전(40문제)을 끝까지 진행, 결과 화면 내역·순위, "다시 하기", 결과→순위표 해당 탭·방금 기록 강조, 새로고침 유지, 깨진 저장값·저장 실패 처리와 다음 판 재시도, 닉네임 HTML이 글자로만 표시, 360px에서 가로 넘침 없음·탭 5개 모두 표시를 확인했다. 순위표 탭의 화살표 키 이동은 테스트로만 확인했다.
+브라우저 관리자 사용 경로는 `/admin.html`입니다. 전체 도전은 카테고리 순서대로 카테고리당 최대 10문제를 냅니다.

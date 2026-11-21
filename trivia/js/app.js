@@ -24,7 +24,7 @@ let storageAvailable = true;
 
 async function loadQuestions() {
   document.querySelectorAll('[data-category]').forEach((button) => { button.disabled = true; });
-  const response = await fetch('data/questions.json');
+  const response = await fetch('data/questions.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error('문제 데이터를 불러오지 못했습니다.');
   questions = await response.json();
   document.querySelectorAll('[data-category]').forEach((button) => { button.disabled = false; });

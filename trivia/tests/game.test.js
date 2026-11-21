@@ -14,6 +14,15 @@ test('category mode selects exactly ten questions from that category', () => {
   }
 });
 
+test('categories with more than ten questions select a seeded random subset', () => {
+  const expanded = [...questions, ...questions.filter((q) => q.category === '한국사').slice(0, 3).map((q, i) => ({ ...q, id: `extra-${i}`, question: `${q.question} 추가` }))];
+  const one = buildQuiz(expanded, '한국사', () => 0.1);
+  const two = buildQuiz(expanded, '한국사', () => 0.8);
+  assert.equal(one.length, 10);
+  assert.equal(two.length, 10);
+  assert.notDeepEqual(one.map((q) => q.id), two.map((q) => q.id));
+});
+
 test('full challenge has forty questions in category order, ten each', () => {
   const quiz = buildQuiz(questions, '전체', fixedRandom);
   assert.equal(quiz.length, 40);
