@@ -26,6 +26,7 @@
           <button type="button" data-category="일반상식">일반상식</button>
         </div>
         <button class="primary full" type="button" data-category="전체">전체 도전 <span>(40문제)</span></button>
+        <button id="start-leaderboard-button" class="secondary full" type="button">순위표 보기</button>
       </form>
     </section>
 
@@ -46,9 +47,21 @@
     </section>
 
     <section id="summary-screen" class="card" hidden aria-labelledby="summary-title">
-      <p class="eyebrow">플레이 완료</p><h1 id="summary-title">수고했어요!</h1>
+      <p class="eyebrow">플레이 완료</p><h1 id="summary-title" tabindex="-1">수고했어요!</h1>
       <div id="summary-content"></div>
-      <button id="home-button" class="primary full" type="button">처음으로</button>
+      <p id="save-warning" class="storage-warning" role="status" hidden>이 브라우저에서는 순위가 저장되지 않습니다</p>
+      <div class="action-stack">
+        <button id="replay-button" class="primary full" type="button">다시 하기</button>
+        <button id="summary-home-button" class="secondary full" type="button">다른 카테고리</button>
+        <button id="summary-leaderboard-button" class="secondary full" type="button">순위표 보기</button>
+      </div>
+    </section>
+
+    <section id="leaderboard-screen" class="card" hidden aria-labelledby="leaderboard-title">
+      <p class="eyebrow">기록 모아 보기</p><h1 id="leaderboard-title" tabindex="-1">모드별 순위표</h1>
+      <div id="leaderboard-tabs" class="leaderboard-tabs" role="tablist" aria-label="퀴즈 모드"></div>
+      <div id="leaderboard-content" role="tabpanel" aria-live="polite"></div>
+      <button id="leaderboard-home-button" class="secondary full" type="button">처음으로</button>
     </section>
   </main>
 </body>

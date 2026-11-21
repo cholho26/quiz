@@ -1,7 +1,7 @@
 {
   "operator": "claude",
   "executor": "codex",
-  "reviewer": "claude",
+  "reviewer": "antigravity",
   "settings": {
     "antigravity": {
       "executor": {

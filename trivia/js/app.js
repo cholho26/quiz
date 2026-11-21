@@ -1,10 +1,12 @@
 import { CATEGORIES, buildQuiz, calculateScore, createSummary } from './game.js';
 import { createTimer } from './timer.js';
+import { MODES, getModeRecords, loadRecords, saveRecord } from './leaderboard.js';
 
 const $ = (selector) => document.querySelector(selector);
 const startScreen = $('#start-screen');
 const quizScreen = $('#quiz-screen');
 const summaryScreen = $('#summary-screen');
+const leaderboardScreen = $('#leaderboard-screen');
 const nicknameInput = $('#nickname');
 let questions = [];
 let quiz = [];
@@ -15,6 +17,9 @@ let nickname = '';
 let timer;
 let answered = false;
 let results = [];
+let lastRecord = null;
+let records = [];
+let storageAvailable = true;
 
 async function loadQuestions() {
   document.querySelectorAll('[data-category]').forEach((button) => { button.disabled = true; });
@@ -26,7 +31,7 @@ async function loadQuestions() {
 
 function setScreen(screen) {
   if (screen !== quizScreen) timer?.pause();
-  for (const item of [startScreen, quizScreen, summaryScreen]) item.hidden = item !== screen;
+  for (const item of [startScreen, quizScreen, summaryScreen, leaderboardScreen]) item.hidden = item !== screen;
 }
 
 function updateTimer(seconds) {
@@ -129,13 +134,18 @@ function answer(choiceIndex, timedOut) {
 
 function showSummary() {
   const summary = createSummary(results, mode);
+  lastRecord = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, nickname, mode, ...summary, playedAt: new Date().toISOString() };
+  let result;
+  try { result = saveRecord(window.localStorage, lastRecord); } catch { result = { saved: false, records: [], rank: null }; }
+  storageAvailable = result.saved;
+  if (result.saved) records = result.records;
   const content = $('#summary-content');
   content.replaceChildren();
   const details = [
     `${nickname}님의 ${mode === '전체' ? '전체 도전' : `${mode} 퀴즈`} 결과`,
     `총점 ${summary.score}점`,
     `기본 점수 ${summary.baseScore}점 + 보너스 ${summary.bonusScore}점`,
-    `정답 ${summary.correct} / ${summary.total} · 시간 초과 ${summary.timeouts}문제`
+    `정답 ${summary.correct} / ${summary.total} · 정답률 ${summary.total ? Math.round(summary.correct / summary.total * 100) : 0}% · 시간 초과 ${summary.timeouts}문제`
   ];
   details.forEach((text, i) => {
     const p = document.createElement('p');
@@ -156,8 +166,70 @@ function showSummary() {
     });
     content.append(heading, list);
   }
+  if (storageAvailable) {
+    const rank = document.createElement('p');
+    rank.className = 'summary-rank';
+    rank.textContent = `${mode === '전체' ? '전체 도전' : mode} 순위 ${result.rank == null ? '순위 집계 중' : `${result.rank}위`}`;
+    content.append(rank);
+  }
+  $('#save-warning').hidden = storageAvailable;
   setScreen(summaryScreen);
   $('#summary-title').focus({ preventScroll: true });
+}
+
+function renderLeaderboard(initialMode = '한국사') {
+  try {
+    const loaded = loadRecords(window.localStorage);
+    records = loaded.records;
+    storageAvailable = loaded.saved;
+  } catch { storageAvailable = false; records = []; }
+  const tabs = $('#leaderboard-tabs');
+  tabs.replaceChildren();
+  MODES.forEach((item) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.role = 'tab'; button.dataset.mode = item;
+    button.id = `leaderboard-tab-${MODES.indexOf(item)}`;
+    button.setAttribute('aria-controls', 'leaderboard-content');
+    button.setAttribute('aria-selected', String(item === initialMode));
+    button.tabIndex = item === initialMode ? 0 : -1;
+    button.textContent = item === '전체' ? '전체 도전' : item;
+    button.addEventListener('click', () => selectLeaderboardMode(item));
+    tabs.append(button);
+  });
+  selectLeaderboardMode(initialMode);
+  setScreen(leaderboardScreen);
+  $('#leaderboard-title').focus({ preventScroll: true });
+}
+
+function selectLeaderboardMode(selectedMode) {
+  const tabs = [...$('#leaderboard-tabs').querySelectorAll('[role="tab"]')];
+  const selectedTab = tabs.find((tab) => tab.dataset.mode === selectedMode);
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.mode === selectedMode;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  const content = $('#leaderboard-content');
+  content.setAttribute('role', 'tabpanel');
+  content.setAttribute('aria-labelledby', selectedTab.id);
+  content.replaceChildren();
+  const entries = getModeRecords(records, selectedMode);
+  if (!entries.length) {
+    const empty = document.createElement('p'); empty.textContent = '아직 기록이 없어요'; content.append(empty); return;
+  }
+  const list = document.createElement('ol'); list.className = 'leaderboard-list';
+  entries.forEach((record, index) => {
+    const row = document.createElement('li');
+    row.className = 'leaderboard-row';
+    if (lastRecord?.id === record.id) row.classList.add('just-set');
+    const rank = document.createElement('strong'); rank.textContent = `${index + 1}위`;
+    const name = document.createElement('span'); name.className = 'leaderboard-name'; name.textContent = record.nickname;
+    const score = document.createElement('span'); score.textContent = `${record.score}점`;
+    const correct = document.createElement('span'); correct.textContent = `${record.correct} / ${record.total}`;
+    const date = document.createElement('time'); date.dateTime = record.playedAt; date.textContent = record.playedAt.slice(0, 10);
+    row.append(rank, name, score, correct, date); list.append(row);
+  });
+  content.append(list);
 }
 
 document.querySelectorAll('[data-category]').forEach((button) => button.addEventListener('click', () => startGame(button.dataset.category)));
@@ -165,7 +237,18 @@ $('#next-button').addEventListener('click', () => {
   if (index === quiz.length - 1) showSummary();
   else { index += 1; showQuestion(); }
 });
-$('#home-button').addEventListener('click', () => setScreen(startScreen));
+$('#summary-home-button').addEventListener('click', () => setScreen(startScreen));
+$('#replay-button').addEventListener('click', () => { nicknameInput.value = nickname; startGame(mode); });
+$('#summary-leaderboard-button').addEventListener('click', () => renderLeaderboard(mode));
+$('#start-leaderboard-button').addEventListener('click', () => renderLeaderboard('한국사'));
+$('#leaderboard-home-button').addEventListener('click', () => setScreen(startScreen));
+$('#leaderboard-tabs').addEventListener('keydown', (event) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  const tabs = [...$('#leaderboard-tabs').querySelectorAll('[role="tab"]')];
+  const current = tabs.indexOf(document.activeElement);
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+  event.preventDefault(); tabs[next].focus(); tabs[next].click();
+});
 document.addEventListener('keydown', (event) => {
   if (quizScreen.hidden) return;
   if (event.key === 'Enter' && answered && !$('#feedback').hidden) {
