@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["orchestra/dashboard/server.py"],
       "port": 8765
+    },
+    {
+      "name": "trivia",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "trivia"],
+      "port": 8000
     }
   ]
 }
