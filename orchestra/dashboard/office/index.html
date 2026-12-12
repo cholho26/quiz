@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에이전트 오피스</title>
+<style>
+:root{--bg:#1b2030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8ecf7;font-family:system-ui,"Malgun Gothic",sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:12px 20px}h1{font-size:18px;margin:0}
+header a{color:#8fb4ff;font-size:13px;text-decoration:none}#run{font-size:13px;color:#aab3cc;margin-left:auto}
+#building{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;padding:0 20px 24px;max-width:1300px;margin:auto}
+.room{position:relative;height:260px;border:3px solid #0d1120;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px #0006}
+.room.navy{background:linear-gradient(#34406a 0 62%,#252d4d 62%)}
+.room.wood{background:linear-gradient(#8a6a4a 0 62%,#6a4f36 62%)}
+.room.mint{background:linear-gradient(#4f8f86 0 62%,#3a6e66 62%)}
+.room.pink{background:linear-gradient(#a8607f 0 62%,#824a62 62%)}
+.room.sun{background:linear-gradient(#b9954a 0 62%,#91723a 62%)}
+.window{position:absolute;top:40px;width:70px;height:46px;background:#bfe3ff;border:4px solid #0d1120;border-radius:3px}
+.w1{left:14px}.w2{right:14px}
+.desk{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:70%;height:30px;background:#2a2118;border-top:5px solid #5a4630;border-radius:4px}
+.name{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#0d1120cc;padding:3px 10px;border-radius:10px;font-size:12px;white-space:nowrap}
+.members{position:absolute;inset:0}
+.m{position:absolute;bottom:40px;width:84px;text-align:center}
+.m img{height:120px;image-rendering:pixelated;display:block;margin:0 auto;filter:drop-shadow(0 4px 0 #0005)}
+.m.working img{animation:bob .5s infinite alternate}.m.idle img{filter:grayscale(.45) drop-shadow(0 4px 0 #0005)}
+.m.done img{animation:hop 1s 3}
+@keyframes bob{to{transform:translateY(-5px)}}@keyframes hop{50%{transform:translateY(-14px)}}
+.tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-26px;background:#0d1120d9;border-radius:8px;padding:2px 7px;font-size:11px;white-space:nowrap}
+.bubble{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);max-width:200px;background:#fff;color:#222;font-size:12px;padding:5px 9px;border-radius:10px;width:max-content;box-shadow:0 2px 0 #0004}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#7b8499}.working .dot{background:#5cd67a}.done .dot{background:#6aa8ff}
+</style></head><body>
+<header><h1 id="title">에이전트 오피스</h1><a href="/">← 작업 대시보드</a><span id="run"></span></header>
+<div id="building"></div>
+<script>
+const $=s=>document.querySelector(s);let team=null;
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AGENT_KO={claude:"Claude",codex:"Codex",antigravity:"Antigravity"};
+const STATE_KO={working:"작업 중",done:"완료",idle:"대기"};
+async function init(){
+  team=await (await fetch("/api/office",{cache:"no-store"})).json();
+  $("#title").textContent=team.title||"에이전트 오피스";document.title=$("#title").textContent;
+  $("#building").innerHTML=team.rooms.map(r=>`<div class="room ${esc(r.theme||"navy")}" id="room-${esc(r.id)}">
+    <div class="window w1"></div><div class="window w2"></div><div class="name">${esc(r.name)}</div><div class="desk"></div><div class="members"></div></div>`).join("");
+  tick();setInterval(tick,2000);
+}
+function bubbleFor(a,run){
+  if(!a)return "";
+  if(a.state==="working")return a.activity||(a.stage?a.stage+" 진행 중…":"일하는 중…");
+  if(a.state==="done")return run&&run.state==="error"?"문제가 생겼어요":"마무리했어요!";
+  return "";
+}
+async function tick(){
+  let st;try{st=await (await fetch("/api/state",{cache:"no-store"})).json()}catch(e){return}
+  const run=st.run;$("#run").textContent=run?`${run.title} · ${run.state}`:"진행 중인 작업 없음";
+  const roles=run?run.roles:{};
+  for(const r of team.rooms){
+    const ms=team.members.filter(m=>m.room===r.id),box=$(`#room-${r.id} .members`);
+    box.innerHTML=ms.map((m,i)=>{
+      const agentId=m.agent||(m.role&&roles[m.role]);const a=agentId&&run?run.agents[agentId]:null;
+      const state=a?a.state:"idle";const b=bubbleFor(a,run);
+      const left=ms.length===1?50:(18+64*i/(ms.length-1));
+      return `<div class="m ${state}" style="left:calc(${left}% - 42px)">${b?`<div class="bubble">${esc(b)}</div>`:""}
+        <img src="/office/assets/${esc(m.sprite)}" alt=""><span class="tag"><span class="dot"></span>${esc(m.name)}${agentId?` · ${esc(AGENT_KO[agentId]||agentId)}`:""} · ${STATE_KO[state]||state}</span></div>`}).join("");
+  }
+}
+init();
+</script></body></html>
