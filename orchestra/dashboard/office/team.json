@@ -1,0 +1,14 @@
+{
+  "_help": "팀 추가: rooms에 방을 넣고 members에 캐릭터를 넣으면 됩니다. member.role(operator/executor/reviewer)을 쓰면 roles.json 배정을 따라 실시간 상태가 연동되고, 아무것도 안 쓰면 장식용(idle)입니다. sprite는 assets/ 안의 png 파일명입니다. theme: navy|wood|mint|pink|sun",
+  "title": "에이전트 오피스",
+  "rooms": [
+    {"id": "ops",  "name": "오퍼레이터실", "theme": "navy"},
+    {"id": "exec", "name": "실행팀",       "theme": "wood"},
+    {"id": "qa",   "name": "검수팀",       "theme": "mint"}
+  ],
+  "members": [
+    {"id": "m1", "name": "오퍼레이터", "room": "ops",  "role": "operator", "sprite": "claude.png"},
+    {"id": "m2", "name": "실행 담당",  "room": "exec", "role": "executor", "sprite": "codex.png"},
+    {"id": "m3", "name": "검수 담당",  "room": "qa",   "role": "reviewer", "sprite": "antigravity.png"}
+  ]
+}

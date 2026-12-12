@@ -347,6 +347,21 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         if url.path in ("/", "/index.html"):
             self.send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif url.path in ("/office", "/office/"):
+            self.send(200, (HERE / "office" / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif url.path == "/api/office":
+            try:
+                team = json.loads((HERE / "office" / "team.json").read_text(encoding="utf-8-sig"))
+            except (OSError, json.JSONDecodeError) as ex:
+                return self.send(500, json.dumps({"error": f"team.json: {ex}"}, ensure_ascii=False), "application/json")
+            self.send(200, json.dumps(team, ensure_ascii=False), "application/json; charset=utf-8")
+        elif url.path.startswith("/office/assets/"):
+            f = (HERE / "office" / "assets" / Path(url.path).name)
+            ctype = {".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp"}.get(f.suffix.lower())
+            if ctype and f.is_file():
+                self.send(200, f.read_bytes(), ctype)
+            else:
+                self.send(404, "not found", "text/plain")
         elif url.path == "/api/state":
             sel = (parse_qs(url.query).get("run") or [None])[0]
             try:
